@@ -1,0 +1,996 @@
+===================
+eZ coding standards
+===================
+
+.. contents:: Table of Contents
+
+Files
+=====
+
+Naming
+------
+
+Files MUST be named in lower-case, and MUST NOT use any separators (dashes, spaces, 
+underscores).
+PHP files MUST use the .php extension
+Template files MUST use the .tpl extension.
+
+Indenting
+---------
+
+Indenting MUST use 4 spaces. Real tab characters MUST NOT be used.
+
+Directory structure
+-------------------
+
+FIXME: TODO
+lib
+kernel/classes
+datatypes
+workflowtypes
+...
+kernel/private/classes
+kernel/* (modules)
+
+Encoding
+--------
+
+All text files must be encoded as UTF-8 (without byte-order-mark).
+
+Headers
+-------
+
+All files must start with the following header::
+
+  /**
+   * File containing the eZAutoloadGenerator class.
+   *
+   * @copyright Copyright (C) 1999-2011 eZ Systems AS. All rights reserved.
+   * @license //EZP_LICENSE//
+   * @version //autogentag//
+   * @package <Package>
+   * @subpackage <SubPackage>
+   */
+
+``//autogentag//`` and ``//EZP_LICENSE//`` will be automatically replaced by the build
+system with the matching, up-to-date strings.
+
+FIXME: is //EZP_COPYRIGHT// possible ?
+
+@package & @subpackage
+----------------------
+
+These tags are used to group items belonging together in the automatically generated APIDocumentation_.
+
+They only allow letters, digits, _ and -.
+
+Both tags can be page-level or class-level (FIXME: link to the PHPDoc documentation page about these). A page level tag is located on top of the file. A class level tag is located right above the class definition. A file can contain both: if located at page-level, the tag applies to all the items in the file. If applied at class-leve, it applies to the class it is present for. 
+
+The subpackages list is a very rough draft. FIXME: define them !
+
+@package
+''''''''
+
+``@package`` really represents a high-level package, and these should be limited in number. Currently accepted:
+
+- @package kernel for anything in kernel/
+- @package lib for anything in lib/
+- @<extensionName> for extensions
+
+@subpackage
+'''''''''''
+
+@subpackage is used to specify a second sorting level. It is useful for kernel & lib as both these folders are quite huge. Note that subpackages aren't cross-package, unlike what one would think. An item with @package Kernel and @subpackage Datatypes won't match another file with @package eZStarRating and @subpackage Datatypes
+Currently accepted @subpackage values:
+
+- @subpackage Tests
+- @subpackage Datatypes
+- @subpackage Workflow
+- @package Notification
+- @package Content for everything about the content engine that is not datatypes
+  or workflows
+
+Code structure
+==============
+
+Curly brackets: {}
+------------------
+
+Start and end brackets MUST BE placed on the same column::
+
+  function multiply( $x, $y )
+  {
+      // function body
+  }
+
+  if ( x == y )
+  {
+      ..
+  }
+  else if ( x > y )
+  {
+      ..
+  }
+  else
+  {
+      ..
+  }
+
+  class foo
+  {
+      function foo( )
+      {
+          ..
+      }
+  }
+
+An extra comment reminding what opening item is matched MAY be added after a closing
+bracket when the opening matching one may not be easily viewed on one screen.
+
+Parenthesis
+-----------
+A space MUST BE added after a start parenthesis and one space before an end parenthesis.
+
+Example::
+
+  $foo = FooProvider::factory( $config["bar"], $config["baz"], true );
+
+Commas
+------
+One space MUST BE placed after every comma.
+
+Example::
+
+  $foo = FooProvider::factory( $config["bar"], $config["baz"], true );
+
+square brackets
+---------------
+Square brackets (``[]``) MUST NOT have a space after the start bracket and before the end bracket.
+
+Example::
+
+  $foo = FooProvider::factory( $config["bar"], $config["baz"], true );
+
+Empty lines
+-----------
+One empty line SHOULD BE used to distinguish logical code entities. Variable names
+which is grouped should be indented to the same level.
+
+Example (using temporary variables (cfr. below) here for the sake of the example)::
+
+  $hostname = "localhost";
+  $port     = 3306;
+  $user     = "root";
+  $password = "pass";
+
+  $mysqli = new mysqli( $hostname, $user, $password, 'db_name', $port );
+
+Empty lines should not only appear empty, but they MUST also be empty. All space
+characters MUST BE removed. Unnecessary trailing white-spaces MUST also be removed.
+
+Extra parenthesis MAY be used when a logical expression may not make sense at first 
+sight, as it may induce confusion for readers.
+
+Strings
+-------
+PHP overall provides three types of strings format: double quoted, single quoted and
+heredoc syntax. More informations about all three can be found in the `official
+strings documentation <http://php.net/language.types.string>`_.
+
+Default: double quotes
+''''''''''''''''''''''
+
+By default, you SHOULD use double quoted strings::
+  
+  "This is a simple string";
+  "This one is using expanded {$variable}!";
+  "SELECT * FROM table WHERE identifier = '{$identifier}' AND language_id = {$languageId}";
+
+Single quotes to avoid escaping
+'''''''''''''''''''''''''''''''
+If your string contains double quotes, you MAY use single quoted strings to avoid
+escaping and thus maintain maximum readability::
+
+  'Identifiers like "foo", "bar" and "baz" are often used by developers!';
+
+Remember that variables are *not* expanded in single quoted strings.
+
+Heredoc for multiline strings
+'''''''''''''''''''''''''''''
+
+Rather than concatenating multiple strings, you SHOULD use the `heredoc 
+<http://php.net/heredoc>`_ syntax to handle multiline strings::
+
+  if ( $foo )
+  {
+    echo <<<'EOT'
+  Multiline string which will
+  not expand $variable as well as convert
+  escaped characters like \t, \n, \r,...
+  EOT;
+    }
+
+FIXME! Remember that variables are expanded in heredoc code just like in double quote
+strings. Both single and double quotes can be used without any escaping.
+
+Variables in strings
+''''''''''''''''''''
+
+Variables in strings are encouraged and SHOULD be used as they are more readable than
+concatenated items. Curly brackets SHOULD be used around these variables to increase readability, especially around complex variables such as object properties. Remember that constants, class contants and methods can not be used this way::
+
+  // bad
+  "This is a bad string with an" .  $object->property . " in it";
+
+  // better
+  "This is a good string with an $object->property in it";
+
+  // best
+  "This is a good string with an {$object->property} in it";
+
+Booleans and null
+-----------------
+
+While PHP supports any case on the boolean types and the null type they MUST always
+be written in lowercase::
+
+  $isSet = true;
+  $canPrint = false;
+  $unset = null;
+
+Boolean operators
+-----------------
+While PHP supports both symbols and words based operators, the symbol based ones MUST
+be used::
+
+  if ( $condition1 && $condition2 )
+  {
+      doFoo();
+  }
+
+Control structures
+------------------
+
+These are examples of how control structures MUST be formatted.
+
+Notice the space after the control structure name. This is different from functions, which NO NOT have a space after the function name.
+
+PHP offers alternative syntaxes for these structures, but the alternatives SHOULD NOT
+be used.
+
+if/else/elseif
+''''''''''''''
+Example::
+
+  // nested if/else statement
+  if ( $a === $b )
+  {
+      ...
+  }
+  elseif ( $a === $c )
+  {
+      ...
+  }
+  else
+  {
+      ...
+  }
+ 
+While loop
+''''''''''
+
+Example::
+
+  $i = 0;
+  while ( $i < 100 )
+  {
+      ...
+      $i++;
+  }
+ 
+Do..while loop
+''''''''''''''
+
+Example::
+
+  $i = 0;
+  do
+  {
+      ...
+      $i++;
+  }
+  while ( $i < 100 );
+ 
+For loop
+''''''''
+Example::
+
+  for ( $i = 0; $i < 100; $i++ )
+  {
+      ...
+  }
+
+Remember *not* to run code within the conditional (second) part of the for loop.
+This gets interpreted at each run::
+
+  // bad
+  for( $i = 0; $i < count( $array ); $i++ )
+  {
+      ...
+  }
+
+  // good
+  for( $i = 0, $count = count( $array ); $i < $count; $i++ )
+  {
+      ...
+  }
+
+ 
+Foreach loop
+''''''''''''
+Example::
+
+  foreach ( $array as $value )
+  {
+      ...
+  }
+
+Switch/case
+'''''''''''
+Example::
+
+  switch ( $value )
+  {
+      case 0:
+          ...
+          break;
+ 
+      case 'text':
+          ...
+          break;
+ 
+      default:
+          ...
+  }
+
+Functions
+---------
+
+Functions should be placed inside classes when possible in order to maximize the benefit of autoloading. This does *not* encourage class based programming. eZ
+publish is object oriented, not procedural.
+
+The syntax of functions are showed in the snipped below::
+
+  /**
+   * This is my function.
+   * @param int $paramA My parameter A
+   * @param string $paramB my parameter B
+   * @return int The meaning of life
+   */
+  function meaningOfLife( $paramA = 1, $paramB = 'hike' )
+  {
+      return 42;
+  }
+
+No functions SHOULD offer more than seven arguments.
+
+When many arguments need to be passed to a function, you SHOULD split them over multiple lines. In this case, the first argument should appear on the next line with one additional level of indentation. Ending parentheses are aligned with the start of the related keyword::
+
+  $aResult = aClass::instance()
+      ->function1(
+          "First argument function",
+          array(
+              "Hello",
+              "World"
+          )
+      )
+      ->chainedFunction(
+          "Hi!",
+          embeddedCall()
+      )
+  );
+
+FIXME: The placement of the ending parenthesis is still under discussion.
+This is the proposed alternative::
+
+  $aResult = aClass::instance()
+      ->function1(
+          "First argument function",
+          array(
+              "Hello",
+              "World" ) )
+      ->chainedFunction(
+          "Hi!",
+          embeddedCall() ) );
+
+Arrays
+------
+
+PHP arrays are quite all purposes. They MAY serve as queues, stacks, sets, associative arrays, hashes, deques, lists,...
+
+It is important to use them accordingly to avoid suboptimal operations.
+
+Plain arrays
+''''''''''''
+
+Arrays are a collection of ordered values which can be iterated and accessed through numeric indices mostly known as keys.
+
+The creation of such arrays are mostly done using the array() construct.
+$numbers = array( "one", "two", "three" );
+
+Adding elements SHOULD done with::
+
+  $numbers[] = "four";
+
+This has the same effect as ``array_push( $numbers, "four" );`` but is way more 
+readable.
+
+Combining the data of two arrays is done with array_merge()::
+
+  var_dump( array_merge(
+      array( "a", "b", "c" ),
+      array( "a", 1, 2, "1", "2" ) ) );
+
+  array(8) {
+      [0]=> string(1) "a"
+      [1]=> string(1) "b"
+      [2]=> string(1) "c"
+      [3]=> string(1) "a"
+      [4]=> int(1)
+      [5]=> int(2)
+      [6]=> string(1) "1"
+      [7]=> string(1) "2"
+  }
+
+Common mistakes
+'''''''''''''''
+
+Initializing arrays using square brackets
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This syntax is counter productive::
+
+  $numbers = array();
+  $numbers[] = "one";
+  $numbers[] = "two";
+  $numbers[] = "three";
+
+This is preferred::
+
+  $numbers = array( "one", "two", "three" );
+
+Using in_array() / array_search() where a hash table is more appropriate
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This has too high a complexity (0(n))::
+
+  $array = array ( "one", "two", "three" );
+  $isTwoInArray = in_array( "two", $array );
+
+This is preferred::
+
+  $set = array ( "one" => true, "two" => true, "three" => true );
+  $isTwoInSet = isset( $set["two"] ); // O(1)
+
+
+Using array_key_exists() to check if a key has value
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This has O(n) complexity::
+
+  $set = array( 1 => true, 2 => true, 2 => true, 2 => true, 3 => true, 3 => true );
+  if( array_key_exists( 2, $set ) )// O(n)
+  {
+      return $set[2];
+  }
+
+Use ``isset()``, which is several times faster and more readable. This has O(1) 
+complexity::
+
+  $set = array( 1 => true, 2 => true, 2 => true, 2 => true, 3 => true, 3 => true );
+  if( isset( $set[2] ) )// O(1)
+  {
+      return $set[2];
+  }
+
+Using count() to see if array is empty or not instead of  using empty()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Count should be used to actually count items in a list.
+
+This is bad::
+  
+  if( count( $set ) == 0 )
+  (..)
+  if ( count( $set ) > 0 )
+
+Good, use empty() which is several times faster and more readable::
+
+  if( empty( $set ) )
+  (..)
+  if ( !empty( $set ) )
+
+Associative arrays
+''''''''''''''''''
+Associative arrays (also called maps) are arrays for which the key has a meaning for the associated value::
+
+  $numbers = array( 0 => "zero", 5 => "five", 10 => "ten" );
+  $bases = array( "binary" => 2, "octal" => 8, "decimal" => 10, "hexadecimal" => 16 );
+
+Merging maps
+^^^^^^^^^^^^
+Combining the data of two associative arrays (union) is done using the ``+``
+array operator::
+
+  var_dump(
+      array( "a" => 1, "b" => 2, "c" => 3 )
+      + array( "a" => 2, "d" => 5 ) );
+
+  array(4) {
+      ["a"]=> int(1)
+      ["b"]=> int(2)
+      ["c"]=> int(3)
+      ["d"]=> int(5)
+  }
+
+Value from the left operand will take precedence and won't be overriden. A good example of union is to apply default values to an associative array of parameters::
+
+  $params = array( "host" => "myhost", "pass" => "mypass" );
+  $params += array( "host" => "localhost", "port" => 3306,
+      "user" => "root", "pass" => "" );
+
+  var_dump( $params );
+  array(4) {
+      ["host"]=> string(6) "myhost"
+      ["pass"]=> string(6) "mypass"
+      ["port"]=> int(3306)
+      ["user"]=> string(4) "root"
+  }
+
+Common mistakes with maps
+'''''''''''''''''''''''''
+
+Using array_merge() on associative arrays
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This is not efficient::
+  
+  var_dump( array_merge(
+      array( "a" => 2, "d" => 5 ),
+      array( "a" => 1, "b" => 2, "c" => 3 )
+  );
+
+  array(4) {
+      ["a"]=> int(1)
+      ["d"]=> int(5)
+      ["b"]=> int(2)
+      ["c"]=> int(3)
+  }
+
+This has the same effect, but is several times faster, and ordering is more logical::
+  
+  var_dump( array( "a" => 1, "b" => 2, "c" => 3) + array( "a" => 2, "d" => 5 ) );
+
+  array(4) {
+      ["a"]=> int(1)
+      ["b"]=> int(2)
+      ["c"]=> int(3)
+      ["d"]=> int(5)
+  }
+
+Stacks
+''''''
+
+Stacks are useful to implement a last in, first out (LIFO) container. You add (push) an element with::
+
+  $array[] = 'new element'; // or using: array_push()
+
+and remove (pop) one with::
+
+  $element = array_pop( $array );
+
+Note: Starting with PHP 5.3, `SplStack <http://php.net/SplStack>` is preferred
+(but can not be used in eZ Publish until we require 5.3)::
+
+  $q = new SplStack();
+
+  $q[] = 1;
+  $q[] = 2;
+  $q[] = 3;
+
+  foreach ( $q as $elem )  {
+      echo $elem."\n";
+  }
+
+Prints::
+  3
+  2
+  1
+
+Queues
+''''''
+
+Queues are useful to implement a first in, first out (FIFO) container. You add (push) an element with::
+
+  $array[] = 'new element'; // or using: array_push()
+
+And remove one with::
+
+  $element = array_shift( $array );
+
+Starting with PHP 5.3, `SplQueue <http://php.net/SplQueue>` is preferred 
+(but can not be used in eZ Publish until we require 5.3)::
+
+  $q = new SplQueue();
+
+  $q->enqueue( 1 );
+  $q->enqueue( 2 );
+  $q->enqueue( 3 );
+
+  var_dump(
+      $q->dequeue(), // int(1)
+      $q->dequeue()  // int(2)
+  );
+
+Sets
+''''
+
+Sets are useful to store values, without any particular order, and no repeated
+values. Common operations on sets are adding/removing elements, iterating over
+elements and checking about the presence of an element in the set.
+
+Those operations are commonly achieved with PHP's array implementation and functions
+like: `array_search()`, `in_array()` and `array_unique()`. However, those operations are O(n) which is *extremely expensive*.
+
+Instead of storing values in the value part of PHP's array, it is possible to store
+them in the key part. This has the benefit that uniqueness of elements is automatic
+and that checking about the presence of an element or removing one is O(1)::
+
+  // using a small piece of information != null in the value part
+  $set = array( 1 => true, 2 => true, 5 => true );
+
+  $set[10] = true; // adding 10 to the set
+  $set[5] = true; // adding 5 to the set (no duplicates inserted)
+  $isTwoPresent = isset( $set[2] ); // checking presence with isset
+  unset( $set[1] ); // removing 1 from the set
+
+Important note: Because of the nature of PHP's array, the key can only
+store integers and strings and cannot handle values like booleans, float or objects
+unless they are converted to a string representation.
+
+As of PHP 5.1, SplObjectStorage provides a mechanism that let you use it as a set of objects::
+
+  $s = new SplObjectStorage();
+
+  $o1 = new StdClass;
+  $o2 = new StdClass;
+  $o3 = new StdClass;
+
+  $s->attach($o1);
+  $s->attach($o2);
+
+  var_dump($s->contains($o1)); // true
+  var_dump($s->contains($o2)); // true
+  var_dump($s->contains($o3)); // false
+
+  $s->detach($o2);
+
+  var_dump($s->contains($o1)); // true
+  var_dump($s->contains($o2)); // false
+  var_dump($s->contains($o3)); // false
+
+Best practices
+==============
+
+Be strict
+---------
+
+Be as strict and precise as possible when developing.
+Prefer ``===`` over ``==, when comparing strings, always use ``===``.
+
+Keep it compact
+---------------
+Avoid unnecessary if's::
+
+  if ( condition1 )
+  {
+      if ( condition2 )
+      {
+          // ...
+      }
+  }
+
+could be simplified:
+if ( condition1 && condition2 ) {
+    // ...
+}
+
+Avoid commented code
+--------------------
+We have version control system to discover what has been removed, don't keep code by
+commenting it.
+
+Blocks of commented code are confusing to those greping the code for class and
+function usage.
+
+Avoid ternary operator to return ``true``/``false`` or to achieve a cast
+------------------------------------------------------------------------
+
+These are not required::
+  
+  $value ? true : false;
+  $value ? 1 : 0;
+
+Use this instead::
+
+  (bool) $value;
+  (int) $value;
+
+Don't test when you can return !
+--------------------------------
+
+This is totally useless::
+
+  if ( condition )
+  {
+      return true;
+  }
+  else
+  {
+      return false;
+  }
+
+This makes much more sense::
+
+  return condition; // with an optional (bool) cast in case of non boolean result.
+
+Avoid using temporary variables, it doesn't make the code more readable
+-----------------------------------------------------------------------
+FIXME: I disagree when no temporary variable means a method used in the
+       string, requiring concatenation
+
+With temporary variables::
+
+  $lang = $db->escapeString( $lang );
+  $version = (int) $version;
+  $initialLanguage = $this->attribute( 'initial_language_id' );
+  $fields = "name, content_translation";
+  $table = "ezcontentobject_name";
+  $query= "SELECT $fields
+           FROM $table
+           WHERE contentobject_id = '$contentObjectID'
+              AND content_version = '$version'
+              AND ( content_translation = '$lang' OR language_id = '$initialLanguage' )";
+  $result = $db->arrayQuery( $query );
+  $resCount = count( $result );
+
+versus::
+
+  $resCount = count(
+      $db->arrayQuery( 
+          "SELECT name, content_translation
+              FROM ezcontentobject_name
+              WHERE contentobject_id = '$contentObjectID'
+                  AND content_version = '" . (int) $version . "'
+                  AND ( content_translation = '" . $db->escapeString( $lang ) . "' OR
+                      language_id = '" . $this->attribute( 'initial_language_id' ) . "' )"
+                  )
+              );
+
+Second example clearly indicates we are creating variable ``$resCount``. In the first 
+one, it's not obvious which variables comes out from the block. Extra searches on
+variables' name would be required to figure out the exact scope of each of them and
+in the case of $resCount not being needed anymore, removing it and its temporary 
+variables would be a tedious task. Furthermore, even if PHP is using a copy-on-write 
+mechanism, it helps keeping the memory usage low by avoiding GC work.
+
+Recommended naming scheme
+-------------------------
+
+To ensure consistency throughout all components the following naming conventions should be used. If the names don't make much sense in a given context other names should be found. These recommendations can also be used as prefix/suffix, e.g. $srcX, $srcY
+
+- For file or directory paths use path.
+- For filename without a path use file.
+- For directory name without a path use dir.
+- Use load, save for complete operations on the file system, for instance loading
+  an entire INI file.
+- Use read, write for partial operations of data stream, for instance storing
+  10 bytes to a file.
+- Use fetch, store for remote operations, for instance fetching data from a web
+  server or database.
+- When adding elements the following naming should be used:
+  * Use add when adding elements without a specific order.
+  * Use insert when adding elements in a specific order, for instance at a
+    given index or position.
+  * Use append when adding elements to the end.
+  * Use prepend when adding elements to the beginning.
+- Use create for PHP object creation and generate for operations that generate text, 
+  code, SQL etc.
+- Use reset for resetting elements in the object.
+- Use getInstance to get an instance in f.e. a singleton pattern.
+- When removing elements the following naming should be used:
+  * Use remove when elements are no longer referenced but not actually deleted.
+    For instance removing a file path from a list while still leaving the file on 
+    the file system.
+  * Use delete when elements are no longer meant to exists. For instance unlinking
+    a file from the file system or deleting a database record.
+- Short names are advised when their context is very clear.
+  An example is a ``copy()``function in a File class which has a source and a
+  destination, it is quite clear that in this context we are working with files and
+  can use abbreviated forms, src and dest. ``copy( $src, $dest )``.
+  The order of source and destination is always source first.
+- Some words are different in British English and American English. It is most common 
+  to use the American spelling and so all words should follow this. Some typical 
+  names are::
+
+    initialize, finalize, color, grey
+
+Specific elements
+-----------------
+
+Each element is explained below:
+
+Class names
+'''''''''''
+
+Classes are named using UpperCamelCase_ and are always prefixed with ezp which stands
+for eZ Publish. Do not use more than five words for your names and make sure they are
+not verbs but nouns.
+
+FIXME: what about eZ extensions prefix ? ezx ? What about autoloading then ?
+
+For exception classes we append "Exception" to the class name. We do not add a
+postfix for abstract classes, interfaces and structs unless an historical conflicts
+makes it impossible not to use one.
+
+All classes in one package should start with the same prefix, unless a class bundles
+multiple "main" classes into one package. Examples::
+
+  ezpContent
+  ezpContentCriteria
+  ezpContentClassCriteria
+  ezcContentDepthCriteria
+
+Class names have the form::
+
+  "ezc"([A-Z][a-z]+)+
+
+Other examples::
+
+  ezpLocation, ezpLanguageSwitcher, ezpRestClient
+
+.. _UpperCamelCase: http://en.wikipedia.org/wiki/CamelCase
+
+Method names
+''''''''''''
+
+Methods are named using lowerCamelCase_ and should not use more than three words.
+Methods which change an internal property should be named setXXX() and in addition
+the retrieval method must be named getXXX(). All methods must use a verb::
+
+  printReport(), validateData(), publish(), isValid()
+
+.. _lowerCamelCase: http://en.wikipedia.org/wiki/CamelCase
+
+Property names
+''''''''''''''
+
+Properties are named using lowerCamelCase_ and should not use more than two words.
+Properties must always use nouns and not verbs, except for booleans which start
+with is, has, etc. and form a question::
+
+  $name, $path, $author
+
+Parameter names
+'''''''''''''''
+
+Parameters are named using lowerCamelCase_ and should not use more than two words.
+Parameters must always use nouns and not verbs, the exception are booleans which
+start with is, has etc. and form a question::
+
+  $name, $path, $isObject
+
+Constant names
+''''''''''''''
+Constant names should follow the UPPER_CASE_WORDS standard, where an underscore
+separates words.
+
+Special functions
+-----------------
+
+There are a couple of special functions in PHP, which you should not use parenthesis
+with. These functions are:
+
+- ``include``, ``include_once``, ``require``, ``require_once``
+- ``print``, ``echo``
+- ``instanceof``
+- ``break``, ``continue``
+- ``clone``, ``new``
+
+Use them without parenthesis, like::
+
+  require_once 'file.php';
+  echo "foo\n";
+  clone $class;
+  break 2;
+
+Prefer echo over print, and require_once over include, include_once and require.
+Although none of the "inclusion" functions should be used at all in normal code
+due to autoloading.
+
+Exceptions
+==========
+
+One class per error type. Every exception descends from the ezpException (FIXME:
+write it !) class. The ezpBaseException class must not be used in eZ Publish.
+
+Similar errors can be grouped in one abstract exception class::
+
+  ezpException
+  |
+  + ezpFileException
+  | |
+  | + ezpFileNotWritableException ( $filename, $fileType )
+  | |
+  | + ezpFileNotReadableException ( $filename, $fileType )
+  | |
+  | + ezpFileCanNotCopyExecption ( $sourceName, $destinationName, $fileType )
+  |
+  + ezpDbException
+    |
+    + ezpDbNoConnectionException
+
+Exceptions are thrown with only their parameters. The exception class is responsible
+for preparing and formatting the message.
+
+FIXME: ezpException, or ezpBaseException ?
+FIXME: what about splException ? Use ?
+
+Patterns
+========
+
+Singletons
+----------
+
+Should use the following syntax:
+
+/**
+ * @param ezpExampleSingleton Instance
+ */
+static private $instance = null;
+
+/**
+ * Private constructor to prevent non-singleton use
+ */
+private function __construct()
+{
+}
+
+/**
+ * Returns an instance of the class ezpExampleSingleton
+ *
+ * @return ezpExampleSingleton Instance of ezpExampleSingleton
+ */
+public static function getInstance()
+{
+    if ( is_null( self::$instance ) )
+    {
+        self::$instance = new ezpExampleSingleton();
+    }
+    return self::$instance;
+}
+
+TODO
+====
+- Do not use @
+  Provide alternatives
+- Do not use references except for excellent reasons
+  If you do so, you need to document why a reference was required
+  Remember that objects do NOT need to be passed as references anymore
+  See clone $objecet
+- Limit dependencies
+- Do not use global constants. Constants must belong to a class.
+- Always develop with xdebug enabled
+- Dependency injection from ezc
+
+.. _APIDocumentation: http://pubsvn2.ez.no
