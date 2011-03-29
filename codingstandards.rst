@@ -493,6 +493,18 @@ complexity::
       return $set[2];
   }
 
+**Importante note**: ``isset()`` will return true if a key isset but contains the
+value ``null``::
+
+  $set = array( 1 => null, 2 => null );
+  var_dump( isset( $set[1] );
+  
+  => bool( false )
+
+If the array can contain the value ``null``, use ``array_key_exists`` instead. Avoid
+setting array values to ``null`` if there is no explicit reason to do so.
+
+
 Using count() to see if array is empty or not instead of  using empty()
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -519,6 +531,7 @@ Associative arrays (also called maps) are arrays for which the key has a meaning
 
 Merging maps
 ^^^^^^^^^^^^
+
 Combining the data of two associative arrays (union) is done using the ``+``
 array operator::
 
@@ -603,6 +616,7 @@ Note: Starting with PHP 5.3, `SplStack <http://php.net/SplStack>` is preferred
   }
 
 Prints::
+
   3
   2
   1
@@ -980,6 +994,254 @@ public static function getInstance()
     return self::$instance;
 }
 
+Documentation
+=============
+
+Torough documentation is required for every class, method and property.
+It is to be written using the PHPDoc_ format.
+
+Class documentation
+-------------------
+
+Required for all classes.
+
+The following fields are required:
+
+- A brief one line description of the class.
+- An extensive description of the class. Use examples unless it is obvious how to use the
+  class.
+- ``@package`` (FIXME: document packages toroughly)
+- ``@version`` (FIXME: do we need this ?)
+
+The following fields are optional:
+
+- ``@tutorial``, if there are relevant tutorials (FIXME: do we want this ?)
+- ``@see``, if this class has related classes
+- ``@property``/``@property-read``/``@property-write`` are used to document properties
+  of normal and Option Class.
+
+Example::
+
+  /**
+   * One line description of the class.
+   *
+   * Extensive documentation of the class. Feel free to use some
+   * inline code. For example, the following code is "like this":
+   * <code>
+   * $archive = new ezcArchive( "/tmp/archive.tar.gz" );
+   * $entry = $archive->getEntry();
+   * print( "First entry in the archive: " . $entry->getPath() );
+   * </code>
+   *
+   * Continue documentation.
+   *
+   * @see all_related_classes
+   *
+   * @package PackageName
+   * @version //autogen//
+   */
+
+Property Documentation
+----------------------
+
+This describes a new way of documenting properties, something that phpDocumentor does not
+yet understand directly. However, our patched version does (FIXME: does it for eZ ?).
+
+Properties are documented in the class' docblock, and not with the __set() and __get()
+methods. Documentation of properties goes as follows::
+
+  * @property        <type> $name  Description
+  * @property-read   <type> $name  Description
+  * @property-write  <type> $name  Description
+
+Examples are::
+
+  * @property        string  $pass   password or null
+  * @property-read   int     $port   port, only values > 1024 are allowed
+  * @property-write  array   $query  complete query string as an associative array
+
+``@property`` is used for properties that can be read from and written to, 
+``@property-read`` is for read-only properties and ``@property-write`` for
+write-only properties.
+
+Method documentation
+--------------------
+
+Required for all methods and functions
+
+The following fields are required:
+
+- A brief (one line) description of what the class does. We use the following wording
+  conventions (snatched from the excellent Qt documentation)
+  - Wording: First word of description should always be a verb.
+  - Wording: "Constructs a/the" for all constructors
+  - Wording: "Returns ...." for all functions returning something except if the returned
+    value is not the significant for the duty of the method.
+- @throws, syntax: @throws ExceptionType if [your reason here], like::
+  * @throws ezcConfigurationIniFileNotWritable if the current location values``
+  * cannot be used for storage.
+- @param
+- @return, but only if there is something returned from the method.
+
+The following fields are optional:
+
+- A longer description of what the function does. If natural, mention the various
+  parameters. If used the description field must follow the brief description.
+- @see, if there are other related methods/functions.
+
+Example 1 (With object parameters)::
+
+  /**
+   * Returns the length of the line defined in the two dimensional space
+   * between $point1 and $point2.
+   *
+   * Example:
+   * <code>
+   * $point1 = new Point( 5, 10 );
+   * $point2 = new Point( 15, 42 );
+   *
+   * $length = getLength( $point1, $point2 );
+   * </code>
+   *
+   * @see getLength3D()
+   *
+   * @throws PointException if any of the points are imaginary.
+   * @param Point $point1
+   * @param Point $point2
+   * @return int
+   */
+  public function getLength2D( Point $point1, Point $point2 )
+  {
+
+Note how the parameters are not documented since they are already mentioned in the description.
+
+Example 2 (Same as above but with optional extra parameter and array arguments)::
+
+  /**
+   * Returns the length of the line defined in two dimensional space
+   * between point1 and point2.
+   *
+   * @param array $point1     Format array( 'x' => int, 'y' => int )
+   * @param array $point2     Format array( 'x' => int, 'y' => int )
+   * @param int   $multiplier Multiplies the result by the given factor.
+   * @return int
+   */
+
+Note how the additional optional parameter is documented since it is not mentioned in the
+normal description. Of course in this case you could choose to mention it there instead.
+
+Function parameter and return types
+-----------------------------------
+
+All parameters must be documented with at least their type, parameter name and short
+description. All returns should be documented with at least their type. If it is not
+obvious what the return value/parameter does with the short description, it should be
+described in the long description of the method, a description must be written. Do not add
+long descriptions of obvious parameters/return types if they are explained in the
+description text. This is to avoid cluttering the documentation with obvious stuff.
+
+Type names should be written as described on this page: http://php.net/language.types.
+
+Basically the allowed types are:
+- ``bool``
+- ``int``
+- ``float``
+- ``string``
+- ``array``
+- ``object`` (use class name)
+- ``resource``
+- ``mixed`` (avoid making functions that use mixed parameters/return types)
+
+If the type is ``array``, we must describe the requirements to the contents of the array.
+This is done by specifying the type for normal arrays or the expected key's and
+corresponding value type if it is a hash array.
+
+Example of normal array of integers::
+
+  array(int)
+
+Example of a hash array::
+
+  array(string=>valueType)
+
+Default values are auto documented, never document the default unless it is not obvious
+what it does.
+
+Long parameter descriptions must be formatted this way::
+
+  /**
+   * @param array(int) $somewhatLongerName
+   *        A long description of myParameter and it doesn't fit with the 79
+   *        characters.
+   */
+
+Properties
+----------
+
+The properties variable should be documented like this::
+
+  /**
+   * Holds the properties of this class.
+   *
+   * @var array(string=>mixed)
+   */
+
+Private classes
+---------------
+
+If you are documenting a private class make sure to mark both the file and the class
+docblock with @access private. Documentation for these classes will not be generated for
+the end user documentation.
+
+It is important that private classes are not exposed anywhere within the public classes.
+
+phpDocumentor tags and required usage
+-------------------------------------
+
+@apichange
+''''''''''
+FIXME: not determined yet. Would be interesting for the API, but needs rules.
+
+@copyright
+''''''''''
+Mandatory in any pagelevel doc block.
+
+Unless another copyright is explicitely required (it is the case for some extensions,
+the value must always be as follows::
+
+  @copyright Copyright (C) 1999-2011 eZ Systems AS. All rights reserved.
+
+FIXME: what about //EZP_COPYRIGHT// ? Can do ? ;)
+
+@deprecated
+'''''''''''
+Must be used when an items is deprecated. Apply at the largest possible level:
+- method/property level if a method/property is deprecated
+- class level if a class is deprecated, but not the whole page (unlikely)
+- page level if the whole page is deprecated (more likely than class level)
+
+The contents of the tag must give further indications of when an item was deprecated.
+The following format is to be used so that deprecations can easily be searched::
+
+  @deprecated deprecated since eZ Publish 4.5
+
+@license
+''''''''
+Must be added to every page level documentation block with the following contents::
+
+  @license GNU General Public License v2.0
+
+FIXME: what about //EZP_LICENSE// ? Can do ? ;)
+
+@version
+''''''''
+Required in every file *and* class documentation. Use the following::
+
+  @version //autogentag//
+
+FIXME: change to //EZP_VERSION// for consistency
+
+.._PHPDoc: http://manual.phpdoc.org/HTMLSmartyConverter/HandS/phpDocumentor/tutorial_phpDocumentor.pkg.html
 TODO
 ====
 - Do not use @
