@@ -10,7 +10,7 @@ Files
 Naming
 ------
 
-Files MUST be named in lower-case, and MUST NOT use any separators (dashes, spaces, 
+Files MUST be named in lower-case, and MUST NOT use any separators (dashes, spaces,
 underscores).
 PHP files MUST use the .php extension
 Template files MUST use the .tpl extension.
@@ -64,7 +64,7 @@ These tags are used to group items belonging together in the automatically gener
 
 They only allow letters, digits, _ and -.
 
-Both tags can be page-level or class-level (FIXME: link to the PHPDoc documentation page about these). A page level tag is located on top of the file. A class level tag is located right above the class definition. A file can contain both: if located at page-level, the tag applies to all the items in the file. If applied at class-leve, it applies to the class it is present for. 
+Both tags can be page-level or class-level (FIXME: link to the PHPDoc documentation page about these). A page level tag is located on top of the file. A class level tag is located right above the class definition. A file can contain both: if located at page-level, the tag applies to all the items in the file. If applied at class-leve, it applies to the class it is present for.
 
 The subpackages list is a very rough draft. FIXME: define them !
 
@@ -129,6 +129,7 @@ bracket when the opening matching one may not be easily viewed on one screen.
 
 Parenthesis
 -----------
+
 A space MUST BE added after a start parenthesis and one space before an end parenthesis.
 
 Example::
@@ -137,6 +138,7 @@ Example::
 
 Commas
 ------
+
 One space MUST BE placed after every comma.
 
 Example::
@@ -145,6 +147,7 @@ Example::
 
 square brackets
 ---------------
+
 Square brackets (``[]``) MUST NOT have a space after the start bracket and before the end bracket.
 
 Example::
@@ -153,6 +156,7 @@ Example::
 
 Empty lines
 -----------
+
 One empty line SHOULD BE used to distinguish logical code entities. Variable names
 which is grouped should be indented to the same level.
 
@@ -168,11 +172,12 @@ Example (using temporary variables (cfr. below) here for the sake of the example
 Empty lines should not only appear empty, but they MUST also be empty. All space
 characters MUST BE removed. Unnecessary trailing white-spaces MUST also be removed.
 
-Extra parenthesis MAY be used when a logical expression may not make sense at first 
+Extra parenthesis MAY be used when a logical expression may not make sense at first
 sight, as it may induce confusion for readers.
 
 Strings
 -------
+
 PHP overall provides three types of strings format: double quoted, single quoted and
 heredoc syntax. More informations about all three can be found in the `official
 strings documentation <http://php.net/language.types.string>`_.
@@ -181,13 +186,14 @@ Default: double quotes
 ''''''''''''''''''''''
 
 By default, you SHOULD use double quoted strings::
-  
+
   "This is a simple string";
   "This one is using expanded {$variable}!";
   "SELECT * FROM table WHERE identifier = '{$identifier}' AND language_id = {$languageId}";
 
 Single quotes to avoid escaping
 '''''''''''''''''''''''''''''''
+
 If your string contains double quotes, you MAY use single quoted strings to avoid
 escaping and thus maintain maximum readability::
 
@@ -198,7 +204,7 @@ Remember that variables are *not* expanded in single quoted strings.
 Heredoc for multiline strings
 '''''''''''''''''''''''''''''
 
-Rather than concatenating multiple strings, you SHOULD use the `heredoc 
+Rather than concatenating multiple strings, you SHOULD use the `heredoc
 <http://php.net/heredoc>`_ syntax to handle multiline strings::
 
   if ( $foo )
@@ -240,6 +246,7 @@ be written in lowercase::
 
 Boolean operators
 -----------------
+
 While PHP supports both symbols and words based operators, the symbol based ones MUST
 be used::
 
@@ -260,6 +267,7 @@ be used.
 
 if/else/elseif
 ''''''''''''''
+
 Example::
 
   // nested if/else statement
@@ -275,7 +283,7 @@ Example::
   {
       ...
   }
- 
+
 While loop
 ''''''''''
 
@@ -287,7 +295,7 @@ Example::
       ...
       $i++;
   }
- 
+
 Do..while loop
 ''''''''''''''
 
@@ -300,9 +308,10 @@ Example::
       $i++;
   }
   while ( $i < 100 );
- 
+
 For loop
 ''''''''
+
 Example::
 
   for ( $i = 0; $i < 100; $i++ )
@@ -325,9 +334,10 @@ This gets interpreted at each run::
       ...
   }
 
- 
+
 Foreach loop
 ''''''''''''
+
 Example::
 
   foreach ( $array as $value )
@@ -337,6 +347,7 @@ Example::
 
 Switch/case
 '''''''''''
+
 Example::
 
   switch ( $value )
@@ -344,11 +355,11 @@ Example::
       case 0:
           ...
           break;
- 
+
       case 'text':
           ...
           break;
- 
+
       default:
           ...
   }
@@ -422,7 +433,7 @@ Adding elements SHOULD done with::
 
   $numbers[] = "four";
 
-This has the same effect as ``array_push( $numbers, "four" );`` but is way more 
+This has the same effect as ``array_push( $numbers, "four" );`` but is way more
 readable.
 
 Combining the data of two arrays is done with array_merge()::
@@ -484,7 +495,7 @@ This has O(n) complexity::
       return $set[2];
   }
 
-Use ``isset()``, which is several times faster and more readable. This has O(1) 
+Use ``isset()``, which is several times faster and more readable. This has O(1)
 complexity::
 
   $set = array( 1 => true, 2 => true, 2 => true, 2 => true, 3 => true, 3 => true );
@@ -498,7 +509,7 @@ value ``null``::
 
   $set = array( 1 => null, 2 => null );
   var_dump( isset( $set[1] );
-  
+
   => bool( false )
 
 If the array can contain the value ``null``, use ``array_key_exists`` instead. Avoid
@@ -511,7 +522,7 @@ Using count() to see if array is empty or not instead of  using empty()
 Count should be used to actually count items in a list.
 
 This is bad::
-  
+
   if( count( $set ) == 0 )
   (..)
   if ( count( $set ) > 0 )
@@ -524,6 +535,7 @@ Good, use empty() which is several times faster and more readable::
 
 Associative arrays
 ''''''''''''''''''
+
 Associative arrays (also called maps) are arrays for which the key has a meaning for the associated value::
 
   $numbers = array( 0 => "zero", 5 => "five", 10 => "ten" );
@@ -567,7 +579,7 @@ Using array_merge() on associative arrays
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 This is not efficient::
-  
+
   var_dump( array_merge(
       array( "a" => 2, "d" => 5 ),
       array( "a" => 1, "b" => 2, "c" => 3 )
@@ -581,7 +593,7 @@ This is not efficient::
   }
 
 This has the same effect, but is several times faster, and ordering is more logical::
-  
+
   var_dump( array( "a" => 1, "b" => 2, "c" => 3) + array( "a" => 2, "d" => 5 ) );
 
   array(4) {
@@ -632,7 +644,7 @@ And remove one with::
 
   $element = array_shift( $array );
 
-Starting with PHP 5.3, `SplQueue <http://php.net/SplQueue>` is preferred 
+Starting with PHP 5.3, `SplQueue <http://php.net/SplQueue>` is preferred
 (but can not be used in eZ Publish until we require 5.3)::
 
   $q = new SplQueue();
@@ -704,6 +716,7 @@ Prefer ``===`` over ``==, when comparing strings, always use ``===``.
 
 Keep it compact
 ---------------
+
 Avoid unnecessary if's::
 
   if ( condition1 )
@@ -721,6 +734,7 @@ if ( condition1 && condition2 ) {
 
 Avoid commented code
 --------------------
+
 We have version control system to discover what has been removed, don't keep code by
 commenting it.
 
@@ -731,7 +745,7 @@ Avoid ternary operator to return ``true``/``false`` or to achieve a cast
 ------------------------------------------------------------------------
 
 These are not required::
-  
+
   $value ? true : false;
   $value ? 1 : 0;
 
@@ -760,6 +774,7 @@ This makes much more sense::
 
 Avoid using temporary variables, it doesn't make the code more readable
 -----------------------------------------------------------------------
+
 FIXME: I disagree when no temporary variable means a method used in the
        string, requiring concatenation
 
@@ -781,7 +796,7 @@ With temporary variables::
 versus::
 
   $resCount = count(
-      $db->arrayQuery( 
+      $db->arrayQuery(
           "SELECT name, content_translation
               FROM ezcontentobject_name
               WHERE contentobject_id = '$contentObjectID'
@@ -791,11 +806,11 @@ versus::
                   )
               );
 
-Second example clearly indicates we are creating variable ``$resCount``. In the first 
+Second example clearly indicates we are creating variable ``$resCount``. In the first
 one, it's not obvious which variables comes out from the block. Extra searches on
 variables' name would be required to figure out the exact scope of each of them and
-in the case of $resCount not being needed anymore, removing it and its temporary 
-variables would be a tedious task. Furthermore, even if PHP is using a copy-on-write 
+in the case of $resCount not being needed anymore, removing it and its temporary
+variables would be a tedious task. Furthermore, even if PHP is using a copy-on-write
 mechanism, it helps keeping the memory usage low by avoiding GC work.
 
 Recommended naming scheme
@@ -818,13 +833,13 @@ To ensure consistency throughout all components the following naming conventions
     given index or position.
   * Use append when adding elements to the end.
   * Use prepend when adding elements to the beginning.
-- Use create for PHP object creation and generate for operations that generate text, 
+- Use create for PHP object creation and generate for operations that generate text,
   code, SQL etc.
 - Use reset for resetting elements in the object.
 - Use getInstance to get an instance in f.e. a singleton pattern.
 - When removing elements the following naming should be used:
   * Use remove when elements are no longer referenced but not actually deleted.
-    For instance removing a file path from a list while still leaving the file on 
+    For instance removing a file path from a list while still leaving the file on
     the file system.
   * Use delete when elements are no longer meant to exists. For instance unlinking
     a file from the file system or deleting a database record.
@@ -833,8 +848,8 @@ To ensure consistency throughout all components the following naming conventions
   destination, it is quite clear that in this context we are working with files and
   can use abbreviated forms, src and dest. ``copy( $src, $dest )``.
   The order of source and destination is always source first.
-- Some words are different in British English and American English. It is most common 
-  to use the American spelling and so all words should follow this. Some typical 
+- Some words are different in British English and American English. It is most common
+  to use the American spelling and so all words should follow this. Some typical
   names are::
 
     initialize, finalize, color, grey
@@ -906,6 +921,7 @@ start with is, has etc. and form a question::
 
 Constant names
 ''''''''''''''
+
 Constant names should follow the UPPER_CASE_WORDS standard, where an underscore
 separates words.
 
@@ -1060,7 +1076,7 @@ Examples are::
   * @property-read   int     $port   port, only values > 1024 are allowed
   * @property-write  array   $query  complete query string as an associative array
 
-``@property`` is used for properties that can be read from and written to, 
+``@property`` is used for properties that can be read from and written to,
 ``@property-read`` is for read-only properties and ``@property-write`` for
 write-only properties.
 
@@ -1215,6 +1231,7 @@ FIXME: what about //EZP_COPYRIGHT// ? Can do ? ;)
 
 @deprecated
 '''''''''''
+
 Must be used when an items is deprecated. Apply at the largest possible level:
 - method/property level if a method/property is deprecated
 - class level if a class is deprecated, but not the whole page (unlikely)
@@ -1227,6 +1244,7 @@ The following format is to be used so that deprecations can easily be searched::
 
 @license
 ''''''''
+
 Must be added to every page level documentation block with the following contents::
 
   @license GNU General Public License v2.0
@@ -1235,6 +1253,7 @@ FIXME: what about //EZP_LICENSE// ? Can do ? ;)
 
 @version
 ''''''''
+
 Required in every file *and* class documentation. Use the following::
 
   @version //autogentag//
@@ -1242,8 +1261,10 @@ Required in every file *and* class documentation. Use the following::
 FIXME: change to //EZP_VERSION// for consistency
 
 .._PHPDoc: http://manual.phpdoc.org/HTMLSmartyConverter/HandS/phpDocumentor/tutorial_phpDocumentor.pkg.html
+
 TODO
 ====
+
 - Do not use @
   Provide alternatives
 - Do not use references except for excellent reasons
