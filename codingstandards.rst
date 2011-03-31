@@ -1,6 +1,21 @@
-===================
-eZ coding standards
-===================
+.. -*- coding: utf-8 -*-
+
+================================
+eZ coding standards & guidelines
+================================
+
+:Author: Bertrand Dunogier (this version)
+:Contributors: Patrick Allaert
+:Contact: bd@ez.no
+:Revision: 1
+:Date: 2011-04-01
+:Copyright: FIXME: TBD (Creative Commons ?)
+
+These coding standards are the foundations to the eZ consistent, readable code. They must be read, known and followed by
+every eZ Publish internal developer & contributor.
+
+They are based on the eZ Components coding standards (http://ezcomponents.org/contributing/coding_standards) as well as
+on the work realized by Patrick Allaert.
 
 .. contents:: Table of Contents
 
@@ -46,52 +61,93 @@ All files must start with the following header::
    * File containing the eZAutoloadGenerator class.
    *
    * @copyright Copyright (C) 1999-2011 eZ Systems AS. All rights reserved.
-   * @license //EZP_LICENSE//
+   * @license GNU General Public License v2.0
    * @version //autogentag//
    * @package <Package>
    * @subpackage <SubPackage>
    */
 
-``//autogentag//`` and ``//EZP_LICENSE//`` will be automatically replaced by the build
+``//autogentag//`` will be automatically replaced by the build
 system with the matching, up-to-date strings.
 
 FIXME: is //EZP_COPYRIGHT// possible ?
+FIXME: can //EZP_LICENSE// be added as a replacement for .php files ?
+FIXME: can we add //EZP_VERSION// as an equivalent of //autogentag// for consistency
 
-@package & @subpackage
-----------------------
-
-These tags are used to group items belonging together in the automatically generated APIDocumentation_.
-
-They only allow letters, digits, _ and -.
-
-Both tags can be page-level or class-level (FIXME: link to the PHPDoc documentation page about these). A page level tag is located on top of the file. A class level tag is located right above the class definition. A file can contain both: if located at page-level, the tag applies to all the items in the file. If applied at class-leve, it applies to the class it is present for.
-
-The subpackages list is a very rough draft. FIXME: define them !
-
-@package
-''''''''
-
-``@package`` really represents a high-level package, and these should be limited in number. Currently accepted:
-
-- @package kernel for anything in kernel/
-- @package lib for anything in lib/
-- @<extensionName> for extensions
-
-@subpackage
-'''''''''''
-
-@subpackage is used to specify a second sorting level. It is useful for kernel & lib as both these folders are quite huge. Note that subpackages aren't cross-package, unlike what one would think. An item with @package Kernel and @subpackage Datatypes won't match another file with @package eZStarRating and @subpackage Datatypes
-Currently accepted @subpackage values:
-
-- @subpackage Tests
-- @subpackage Datatypes
-- @subpackage Workflow
-- @package Notification
-- @package Content for everything about the content engine that is not datatypes
-  or workflows
+See the Documentation chapter for details about ``@package`` and ``@subpackage``.
 
 Code structure
 ==============
+
+This is a general example of what eZ code must be formatted like::
+
+  <?php
+  /**
+   * File containing the ezpFormattingExample class.
+   *
+   * @copyright Copyright (C) 1999-2011 eZ Systems AS. All rights reserved.
+   * @license GNU General Public License v2.0
+   * @version //autogentag//
+   * @package Examples
+   * @subpackage Formatting
+   */
+
+  class ezpFormattingExample
+  {
+      /**
+       * Constructs an ezpFormattingExample that is used in the documentation
+       * @param bool $parameterOne a boolean parameter
+       * @param string $parameterTwo
+       *        A string parameter that has a long documentation string
+       *        that wouldn't fit on a single line
+       * @throws ezpFormattingException if $parameterOne isn't valid
+       */
+      public function __construct( $parameterOne, $parameterTwo = 'value' )
+      {
+          if ( $parameterOne == '...' )
+          {
+              // do this
+          }
+          elseif ( $parameterOne == 'somestring' )
+          {
+              // do something else
+          }
+          else
+          {
+              throw new ezpFormattingExceptionb( $parameterOne );
+          }
+      }
+
+      /**
+       * Returns a boolean that indicates if the formatting is valid
+       * @return bool
+       */
+      public function isValidFormatting()
+      {
+          return ( $conditionOne && $conditionTwo );
+      }
+
+      /**
+       * Parses the array $array
+       * @param array(int=>string) $array
+       * @return string An example string
+       */
+      public function parseArray( $array )
+      {
+          if ( !empty( $array ) && isset( $array[3] ) )
+          {
+              return "This is a string";
+          }
+      }
+
+      /**
+       * The code
+       *
+       * @var string
+       */
+      public $code;
+  }
+  ?>
 
 Curly brackets: {}
 ------------------
@@ -103,11 +159,11 @@ Start and end brackets MUST BE placed on the same column::
       // function body
   }
 
-  if ( x == y )
+  if ( $x == $y )
   {
       ..
   }
-  else if ( x > y )
+  else if ( $x > $y )
   {
       ..
   }
@@ -226,7 +282,7 @@ Variables in strings are encouraged and SHOULD be used as they are more readable
 concatenated items. Curly brackets SHOULD be used around these variables to increase readability, especially around complex variables such as object properties. Remember that constants, class contants and methods can not be used this way::
 
   // bad
-  "This is a bad string with an" . �$object->property . " in it";
+  "This is a bad string with an" .  $object->property . " in it";
 
   // better
   "This is a good string with an $object->property in it";
@@ -364,11 +420,347 @@ Example::
           ...
   }
 
+Documentation
+=============
+
+Torough documentation is required for every class, method and property.
+It is to be written using the PHPDoc_ format.
+
+.. _PHPDoc: http://manual.phpdoc.org/HTMLSmartyConverter/HandS/phpDocumentor/tutorial_phpDocumentor.pkg.html
+
+Headers
+-------
+
+As explained in the Files chapter, every php file must start with a standard header that has a @package tag, and
+possibly a @subpackage tag. These tags are used to group items belonging together in the automatically generated
+APIDocumentation_.
+
+They only allow letters, digits, _ and -.
+
+Both tags can be page-level or class-level (FIXME: link to the PHPDoc documentation page about these). A page level tag
+is located on top of the file. A class level tag is located right above the class definition. A file can contain both:
+if located at page-level, the tag applies to all the items in the file. If applied at class-leve, it applies to the class it is present for.
+
+The subpackages list is a very rough draft. FIXME: define them !
+
+@package
+''''''''
+
+``@package`` really represents a high-level package, and these should be limited in number. Currently accepted:
+
+- ``@package kernel`` for anything in ``kernel/``
+- ``@package lib`` for anything in ``lib/``
+- ``@package <extensionName>`` for extensions
+
+@subpackage
+'''''''''''
+
+@subpackage is used to specify a second sorting level. It is useful for kernel & lib as both these folders are quite
+huge. Note that subpackages aren't cross-package, unlike what one would think. An item with ``@package Kernel`` and
+``@subpackage Datatypes`` won't match another file with @package eZStarRating and ``@subpackage Datatypes``.
+
+Currently accepted @subpackage values:
+
+- ``@subpackage Tests``
+- ``@subpackage Datatypes``
+- ``@subpackage Workflow``
+- ``@package Notification``
+- ``@package Content`` for everything about the content engine that is not datatypes or workflows
+
+
+Types
+-----
+
+Type names should be written as described on this page: http://php.net/language.types. They are valid whenever a type is
+require (``@param``, ``@var``, ``@return``, ``@property``, ``@property-read``, ``@property-write``)
+
+Basically the allowed types are:
+- ``bool``
+- ``int``
+- ``float``
+- ``string``
+- ``array``
+- ``object`` (use class name)
+- ``resource``
+- ``mixed`` (avoid making functions that use mixed parameters/return types)
+
+If the type is ``array``, we must describe the requirements to the contents of the array.
+This is done by specifying the type for normal arrays or the expected key's and
+corresponding value type if it is a hash array.
+
+Example of normal array of integers::
+
+  array(int)
+
+Example of a hash array::
+
+  array(string=>valueType)
+
+Default values are auto documented, never document the default unless it is not obvious
+what it does.
+
+Classes
+-------
+
+Required for all classes.
+
+The following fields are required:
+
+- A brief one line description of the class.
+- An extensive description of the class. Use examples, embedded with <code></code>,
+  unless it is obvious how to use the class (obvious to others, not you).
+- ``@package`` (FIXME: document packages toroughly)
+- ``@version`` (FIXME: do we need this ?)
+
+The following fields are optional:
+
+- ``@tutorial``, if there are relevant tutorials (FIXME: do we want this ?)
+- ``@see``, if this class has related classes
+- ``@property``/``@property-read``/``@property-write`` are used to document properties
+  of normal and Option Class.
+- ``@subpackage``
+
+Example::
+
+  /**
+   * One line description of the class.
+   *
+   * Extensive documentation of the class. Feel free to use some
+   * inline code. For example, the following code is "like this":
+   * <code>
+   * $archive = new ezcArchive( "/tmp/archive.tar.gz" );
+   * $entry = $archive->getEntry();
+   * print( "First entry in the archive: " . $entry->getPath() );
+   * </code>
+   *
+   * Continue documentation.
+   *
+   * @see all_related_classes
+   *
+   * @package PackageName
+   * @version //autogen//
+   */
+
+Properties
+----------
+
+This describes a new way of documenting properties, something that phpDocumentor does not
+yet understand directly. However, our patched version does (FIXME: does it for eZ ?).
+
+Properties are documented in the class' docblock, and not with the __set() and __get()
+methods. Documentation of properties goes as follows::
+
+  * @property        <type> $name  Description
+  * @property-read   <type> $name  Description
+  * @property-write  <type> $name  Description
+
+Examples are::
+
+  * @property        string  $pass   password or null
+  * @property-read   int     $port   port, only values > 1024 are allowed
+  * @property-write  array   $query  complete query string as an associative array
+
+They are to be used as follows:
+
+- ``@property``: properties that can be read from and written to,
+- ``@property-read``: read-only properties,
+- ``@property-write``: write-only properties.
+
+Methods
+-------
+
+Required for all methods and functions.
+
+The following fields are required:
+
+- A brief (one line) description of what the class does. We use the following wording
+  conventions (snatched from the excellent Qt documentation)
+
+  - First word of description should always be a verb.
+  - "Constructs a/the" for all constructors
+  - "Returns ...." for all functions returning something except if the returned
+    value is not significant for the duty of the method.
+
+- ``@throws``, syntax: ``@throws ExceptionType if [your reason here]``, like::
+
+  * ``@throws`` ezcConfigurationIniFileNotWritable if the current location values cannot be used for storage.
+
+- ``@param``
+- ``@return``, but only if there is something returned from the method.
+
+The following fields are optional:
+
+- A longer description of what the function does. If natural, mention the various
+  parameters. If used the description field must follow the brief description.
+- ``@see``, if there are other related methods/functions.
+
+Example 1 (With object parameters)::
+
+  /**
+   * Returns the length of the line defined in the two dimensional space
+   * between $point1 and $point2.
+   *
+   * Example:
+   * <code>
+   * $point1 = new Point( 5, 10 );
+   * $point2 = new Point( 15, 42 );
+   *
+   * $length = getLength( $point1, $point2 );
+   * </code>
+   *
+   * @see getLength3D()
+   *
+   * @throws PointException if any of the points are imaginary.
+   * @param Point $point1
+   * @param Point $point2
+   * @return int
+   */
+  public function getLength2D( Point $point1, Point $point2 )
+  {
+
+Note how the parameters are not documented since they are already mentioned in the description.
+
+Example 2 (Same as above but with optional extra parameter and array arguments)::
+
+  /**
+   * Returns the length of the line defined in two dimensional space
+   * between point1 and point2.
+   *
+   * @param array $point1     Format array( 'x' => int, 'y' => int )
+   * @param array $point2     Format array( 'x' => int, 'y' => int )
+   * @param int   $multiplier Multiplies the result by the given factor.
+   * @return int
+   */
+
+Note how the additional optional parameter is documented since it is not mentioned in the
+normal description. Of course in this case you could choose to mention it there instead.
+
+Function parameter and return types
+-----------------------------------
+
+All parameters must be documented with at least their type, parameter name and short
+description. All returns should be documented with at least their type. If it is not
+obvious what the return value/parameter does with the short description, it should be
+described in the long description of the method, a description must be written. Do not add
+long descriptions of obvious parameters/return types if they are explained in the
+description text. This is to avoid cluttering the documentation with obvious stuff.
+
+Long parameter descriptions must be formatted this way::
+
+  /**
+   * @param array(int) $somewhatLongerName
+   *        A long description of myParameter and it doesn't fit with the 79
+   *        characters.
+   */
+
+Class variables
+---------------
+
+Class member variable should be documented like this, based on the types described above::
+
+  /**
+   * Holds the properties of this class.
+   *
+   * @var array(string=>mixed)
+   */
+
+Private classes
+---------------
+
+If you are documenting a private class make sure to mark both the file and the class
+docblock with ``@access private``. Documentation for these classes will not be generated for
+the end user documentation.
+
+It is important that private classes are not exposed anywhere within the public classes.
+
+phpDocumentor tags and required usage
+-------------------------------------
+
+@apichange
+''''''''''
+FIXME: not determined yet. Would be interesting for the API, but needs rules.
+
+@copyright
+''''''''''
+Mandatory in any pagelevel doc block.
+
+Unless another copyright is explicitely required (it is the case for some extensions,
+the value must always be as follows::
+
+  * @copyright Copyright (C) 1999-2011 eZ Systems AS. All rights reserved.
+
+FIXME: what about //EZP_COPYRIGHT// ? Can do ? ;)
+
+@deprecated
+'''''''''''
+
+Must be used when an items is deprecated. Apply at the largest possible level:
+- method/property level if a method/property is deprecated
+- class level if a class is deprecated, but not the whole page (unlikely)
+- page level if the whole page is deprecated (more likely than class level)
+
+The contents of the tag must give further indications of when an item was deprecated.
+The following format is to be used so that deprecations can easily be searched::
+
+  @deprecated deprecated since eZ Publish 4.5
+
+@license
+''''''''
+
+Must be added to every page level documentation block with the following contents::
+
+  @license GNU General Public License v2.0
+
+FIXME: what about //EZP_LICENSE// ? Can do ? ;)
+
+@version
+''''''''
+
+Required in every file *and* class documentation. Use the following::
+
+  @version //autogentag//
+
+FIXME: change to //EZP_VERSION// for consistency
+
+Implementation guidelines
+=========================
+
+While this chapter is by no means a strict perimeter of what can and can't be used, a consitent implementation requires
+that the same problems are solved with the same solutions.
+
+Exceptions
+----------
+
+One class per error type. Every exception descends from the ezpException (FIXME:
+write it !) class. The ezpBaseException class must not be used in eZ Publish.
+
+Similar errors can be grouped in one abstract exception class::
+
+  ezpException
+  |
+  + ezpFileException
+  | |
+  | + ezpFileNotWritableException ( $filename, $fileType )
+  | |
+  | + ezpFileNotReadableException ( $filename, $fileType )
+  | |
+  | + ezpFileCanNotCopyExecption ( $sourceName, $destinationName, $fileType )
+  |
+  + ezpDbException
+    |
+    + ezpDbNoConnectionException
+
+Exceptions are thrown with only their parameters. The exception class is responsible
+for preparing and formatting the message.
+
+FIXME: ezpException, or ezpBaseException ?
+FIXME: what about splException ? Use ?
+
 Functions
 ---------
 
-Functions should be placed inside classes when possible in order to maximize the benefit of autoloading. This does *not* encourage class based programming. eZ
-publish is object oriented, not procedural.
+Functions should be placed inside classes when possible in order to maximize the benefit of autoloading. This does
+*not* encourage class based programming. eZ publish is object oriented, not procedural.
 
 The syntax of functions are showed in the snipped below::
 
@@ -385,7 +777,10 @@ The syntax of functions are showed in the snipped below::
 
 No functions SHOULD offer more than seven arguments.
 
-When many arguments need to be passed to a function, you SHOULD split them over multiple lines. In this case, the first argument should appear on the next line with one additional level of indentation. Ending parentheses are aligned with the start of the related keyword::
+FIXME: Move to formatting
+When many arguments need to be passed to a function, you SHOULD split them over multiple lines. In this case, the first
+argument should appear on the next line with one additional level of indentation. Ending parentheses are aligned with
+the start of the related keyword::
 
   $aResult = aClass::instance()
       ->function1(
@@ -414,29 +809,31 @@ This is the proposed alternative::
           "Hi!",
           embeddedCall() ) );
 
+FIXME: endmove
+
 Arrays
 ------
 
-PHP arrays are quite all purposes. They MAY serve as�queues,�stacks,�sets,�associative arrays,�hashes,�deques,�lists,...
+PHP arrays are quite all purposes. They MAY serve as queues, stacks, sets, associative arrays, hashes, lists,...
 
 It is important to use them accordingly to avoid suboptimal operations.
 
 Plain arrays
 ''''''''''''
 
-Arrays are a collection of ordered values which can be iterated and accessed through numeric�indices�mostly known as�keys.
+Arrays are a collection of ordered values which can be iterated and accessed through numeric indices mostly known as keys.
 
-The creation of such arrays are mostly done using the array() construct.
-$numbers = array( "one", "two", "three" );
+The creation of such arrays are mostly done using the ``array()`` construct::
+
+  $numbers = array( "one", "two", "three" );
 
 Adding elements SHOULD done with::
 
   $numbers[] = "four";
 
-This has the same effect as ``array_push( $numbers, "four" );`` but is way more
-readable.
+This has the same effect as ``array_push( $numbers, "four" );`` but is way more readable.
 
-Combining the data of two arrays is done with�array_merge()::
+Combining the data of two arrays is done with array_merge()::
 
   var_dump( array_merge(
       array( "a", "b", "c" ),
@@ -470,8 +867,8 @@ This is preferred::
 
   $numbers = array( "one", "two", "three" );
 
-Using in_array()/ array_search() where a hash table is more appropriate
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Using in_array() / array_search() where a hash table is more appropriate
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 This has too high a complexity (0(n))::
 
@@ -512,14 +909,14 @@ value ``null``::
 
   => bool( false )
 
-If the array can contain the value ``null``, use ``array_key_exists`` instead. Avoid
-setting array values to ``null`` if there is no explicit reason to do so.
+If the array can contain the value ``null``, use ``array_key_exists()`` instead, as isset() will return ``false``
+if the value is ``null``. Avoid setting array values to ``null`` if there is no explicit reason to do so.
 
 
 Using count() to see if array is empty or not instead of  using empty()
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Count should be used to actually count items in a list.
+``count()`` should be used to actually *count* items in a list.
 
 This is bad::
 
@@ -531,12 +928,12 @@ Good, use empty() which is several times faster and more readable::
 
   if( empty( $set ) )
   (..)
-  if (�!empty( $set ) )
+  if ( !empty( $set ) )
 
 Associative arrays
 ''''''''''''''''''
 
-Associative arrays (also called�maps) are arrays for which the key has a meaning for the associated value::
+Associative arrays (also called maps) are arrays for which the key has a meaning for the associated value::
 
   $numbers = array( 0 => "zero", 5 => "five", 10 => "ten" );
   $bases = array( "binary" => 2, "octal" => 8, "decimal" => 10, "hexadecimal" => 16 );
@@ -544,7 +941,7 @@ Associative arrays (also called�maps) are arrays for which the key has a meani
 Merging maps
 ^^^^^^^^^^^^
 
-Combining the data of two associative arrays (union) is done using the�``+``
+Combining the data of two associative arrays (union) is done using the ``+``
 array operator::
 
   var_dump(
@@ -558,7 +955,8 @@ array operator::
       ["d"]=> int(5)
   }
 
-Value from the left operand will take precedence and won't be overriden. A good example of union is to apply default values to an associative array of parameters::
+Value from the left operand will take precedence and won't be overriden. A good example of union is to apply default
+values to an associative array of parameters::
 
   $params = array( "host" => "myhost", "pass" => "mypass" );
   $params += array( "host" => "localhost", "port" => 3306,
@@ -666,13 +1064,13 @@ values. Common operations on sets are adding/removing elements, iterating over
 elements and checking about the presence of an element in the set.
 
 Those operations are commonly achieved with PHP's array implementation and functions
-like:�`array_search()`,�`in_array()`�and�`array_unique()`. However, those operations are O(n) which is *extremely expensive*.
+like: `array_search()`, `in_array()` and `array_unique()`. However, those operations are O(n) which is *extremely expensive*.
 
 Instead of storing values in the value part of PHP's array, it is possible to store
 them in the key part. This has the benefit that uniqueness of elements is automatic
 and that checking about the presence of an element or removing one is O(1)::
 
-  // using a small piece of information�!= null in the value part
+  // using a small piece of information != null in the value part
   $set = array( 1 => true, 2 => true, 5 => true );
 
   $set[10] = true; // adding 10 to the set
@@ -680,11 +1078,11 @@ and that checking about the presence of an element or removing one is O(1)::
   $isTwoPresent = isset( $set[2] ); // checking presence with isset
   unset( $set[1] ); // removing 1 from the set
 
-Important note:�Because of the nature of�PHP's array, the key can only
-store�integers�and�strings�and cannot handle values like booleans, float or objects
+Important note: Because of the nature of PHP's array, the key can only
+store integers and strings and cannot handle values like booleans, float or objects
 unless they are converted to a string representation.
 
-As of PHP 5.1,�SplObjectStorage�provides a mechanism that let you use it as a set of objects::
+As of PHP 5.1, SplObjectStorage provides a mechanism that let you use it as a set of objects::
 
   $s = new SplObjectStorage();
 
@@ -712,7 +1110,7 @@ Be strict
 ---------
 
 Be as strict and precise as possible when developing.
-Prefer�``===``�over�``==, when comparing strings, always use�``===``.
+Prefer ``===`` over ``==, when comparing strings, always use ``===``.
 
 Keep it compact
 ---------------
@@ -727,10 +1125,11 @@ Avoid unnecessary if's::
       }
   }
 
-could be simplified:
-if ( condition1 && condition2 ) {
-    // ...
-}
+could be simplified::
+
+  if ( condition1 && condition2 ) {
+      // ...
+  }
 
 Avoid commented code
 --------------------
@@ -738,7 +1137,7 @@ Avoid commented code
 We have version control system to discover what has been removed, don't keep code by
 commenting it.
 
-Blocks of commented code are confusing to those�greping�the code for class and
+Blocks of commented code are confusing to those greping the code for class and
 function usage.
 
 Avoid ternary operator to return ``true``/``false`` or to achieve a cast
@@ -746,8 +1145,8 @@ Avoid ternary operator to return ``true``/``false`` or to achieve a cast
 
 These are not required::
 
-  $value�? true�: false;
-  $value�? 1�: 0;
+  $value ? true : false;
+  $value ? 1 : 0;
 
 Use this instead::
 
@@ -770,7 +1169,7 @@ This is totally useless::
 
 This makes much more sense::
 
-  return condition; // with an optional (bool) cast in case of non boolean result.
+  return (bool)condition;
 
 Avoid using temporary variables, it doesn't make the code more readable
 -----------------------------------------------------------------------
@@ -816,33 +1215,38 @@ mechanism, it helps keeping the memory usage low by avoiding GC work.
 Recommended naming scheme
 -------------------------
 
-To ensure consistency throughout all components the following naming conventions should be used. If the names don't make much sense in a given context other names should be found. These recommendations can also be used as prefix/suffix, e.g. $srcX, $srcY
+To ensure consistency throughout all components the following naming conventions should be used. If the names don't make
+much sense in a given context other names should be found. These recommendations can also be used as prefix/suffix, e.g.
+``$srcX``, ``$srcY``.
 
-- For file or directory paths use path.
-- For filename without a path use file.
-- For directory name without a path use dir.
-- Use load, save for complete operations on the file system, for instance loading
+- For file or directory paths use ``path``.
+- For filename without a path use ``file``.
+- For directory name without a path use ``dir``.
+- Use ``load``, ``save`` for complete operations on the file system, for instance loading
   an entire INI file.
-- Use read, write for partial operations of data stream, for instance storing
+- Use ``read``, ``write`` for partial operations of data stream, for instance storing
   10 bytes to a file.
-- Use fetch, store for remote operations, for instance fetching data from a web
+- Use ``fetch``, ``store`` for remote operations, for instance fetching data from a web
   server or database.
 - When adding elements the following naming should be used:
-  * Use add when adding elements without a specific order.
-  * Use insert when adding elements in a specific order, for instance at a
-    given index or position.
-  * Use append when adding elements to the end.
-  * Use prepend when adding elements to the beginning.
-- Use create for PHP object creation and generate for operations that generate text,
+
+  - ``add`` when adding elements without a specific order;
+  - ``insert`` when adding elements in a specific order, for instance at a given index or position;
+  - ``append`` when adding elements to the end;
+  - ``prepend`` when adding elements to the beginning.
+
+- Use ``create`` for PHP object creation and ``generate`` for operations that generate text,
   code, SQL etc.
-- Use reset for resetting elements in the object.
-- Use getInstance to get an instance in f.e. a singleton pattern.
+- Use ``reset`` for resetting elements in the object.
+- Use ``getInstance`` to get an instance in f.e. a singleton pattern.
 - When removing elements the following naming should be used:
-  * Use remove when elements are no longer referenced but not actually deleted.
+
+  * Use ``remove`` when elements are no longer referenced but not actually deleted.
     For instance removing a file path from a list while still leaving the file on
     the file system.
-  * Use delete when elements are no longer meant to exists. For instance unlinking
+  * Use ``delete`` when elements are no longer meant to exists. For instance unlinking
     a file from the file system or deleting a database record.
+
 - Short names are advised when their context is very clear.
   An example is a ``copy()``function in a File class which has a source and a
   destination, it is quite clear that in this context we are working with files and
@@ -894,8 +1298,8 @@ Method names
 ''''''''''''
 
 Methods are named using lowerCamelCase_ and should not use more than three words.
-Methods which change an internal property should be named setXXX() and in addition
-the retrieval method must be named getXXX(). All methods must use a verb::
+Methods which change an internal property should be named ``setXXX()`` and in addition
+the retrieval method must be named ``getXXX()``. All methods must use a verb::
 
   printReport(), validateData(), publish(), isValid()
 
@@ -906,7 +1310,7 @@ Property names
 
 Properties are named using lowerCamelCase_ and should not use more than two words.
 Properties must always use nouns and not verbs, except for booleans which start
-with is, has, etc. and form a question::
+with ``is``, ``has``, etc. and form a question::
 
   $name, $path, $author
 
@@ -915,7 +1319,7 @@ Parameter names
 
 Parameters are named using lowerCamelCase_ and should not use more than two words.
 Parameters must always use nouns and not verbs, the exception are booleans which
-start with is, has etc. and form a question::
+start with ``is``, ``has`` etc. and form a question::
 
   $name, $path, $isObject
 
@@ -944,37 +1348,10 @@ Use them without parenthesis, like::
   clone $class;
   break 2;
 
-Prefer echo over print, and require_once over include, include_once and require.
+Prefer ``echo`` over ``print``, and ``require_once`` over ``include, ``include_once`` and ``require``.
+
 Although none of the "inclusion" functions should be used at all in normal code
 due to autoloading.
-
-Exceptions
-==========
-
-One class per error type. Every exception descends from the ezpException (FIXME:
-write it !) class. The ezpBaseException class must not be used in eZ Publish.
-
-Similar errors can be grouped in one abstract exception class::
-
-  ezpException
-  |
-  + ezpFileException
-  | |
-  | + ezpFileNotWritableException ( $filename, $fileType )
-  | |
-  | + ezpFileNotReadableException ( $filename, $fileType )
-  | |
-  | + ezpFileCanNotCopyExecption ( $sourceName, $destinationName, $fileType )
-  |
-  + ezpDbException
-    |
-    + ezpDbNoConnectionException
-
-Exceptions are thrown with only their parameters. The exception class is responsible
-for preparing and formatting the message.
-
-FIXME: ezpException, or ezpBaseException ?
-FIXME: what about splException ? Use ?
 
 Patterns
 ========
@@ -982,285 +1359,33 @@ Patterns
 Singletons
 ----------
 
-Should use the following syntax:
+Should use the following syntax::
 
-/**
- * @param ezpExampleSingleton Instance
- */
-static private $instance = null;
+    /**
+     * @param ezpExampleSingleton Instance
+     */
+    static private $instance = null;
 
-/**
- * Private constructor to prevent non-singleton use
- */
-private function __construct()
-{
-}
-
-/**
- * Returns an instance of the class ezpExampleSingleton
- *
- * @return ezpExampleSingleton Instance of ezpExampleSingleton
- */
-public static function getInstance()
-{
-    if ( is_null( self::$instance ) )
+    /**
+     * Private constructor to prevent non-singleton use
+     */
+    private function __construct()
     {
-        self::$instance = new ezpExampleSingleton();
     }
-    return self::$instance;
-}
 
-Documentation
-=============
-
-Torough documentation is required for every class, method and property.
-It is to be written using the PHPDoc_ format.
-
-Class documentation
--------------------
-
-Required for all classes.
-
-The following fields are required:
-
-- A brief one line description of the class.
-- An extensive description of the class. Use examples unless it is obvious how to use the
-  class.
-- ``@package`` (FIXME: document packages toroughly)
-- ``@version`` (FIXME: do we need this ?)
-
-The following fields are optional:
-
-- ``@tutorial``, if there are relevant tutorials (FIXME: do we want this ?)
-- ``@see``, if this class has related classes
-- ``@property``/``@property-read``/``@property-write`` are used to document properties
-  of normal and Option Class.
-
-Example::
-
-  /**
-   * One line description of the class.
-   *
-   * Extensive documentation of the class. Feel free to use some
-   * inline code. For example, the following code is "like this":
-   * <code>
-   * $archive = new ezcArchive( "/tmp/archive.tar.gz" );
-   * $entry = $archive->getEntry();
-   * print( "First entry in the archive: " . $entry->getPath() );
-   * </code>
-   *
-   * Continue documentation.
-   *
-   * @see all_related_classes
-   *
-   * @package PackageName
-   * @version //autogen//
-   */
-
-Property Documentation
-----------------------
-
-This describes a new way of documenting properties, something that phpDocumentor does not
-yet understand directly. However, our patched version does (FIXME: does it for eZ ?).
-
-Properties are documented in the class' docblock, and not with the __set() and __get()
-methods. Documentation of properties goes as follows::
-
-  * @property        <type> $name  Description
-  * @property-read   <type> $name  Description
-  * @property-write  <type> $name  Description
-
-Examples are::
-
-  * @property        string  $pass   password or null
-  * @property-read   int     $port   port, only values > 1024 are allowed
-  * @property-write  array   $query  complete query string as an associative array
-
-``@property`` is used for properties that can be read from and written to,
-``@property-read`` is for read-only properties and ``@property-write`` for
-write-only properties.
-
-Method documentation
---------------------
-
-Required for all methods and functions
-
-The following fields are required:
-
-- A brief (one line) description of what the class does. We use the following wording
-  conventions (snatched from the excellent Qt documentation)
-  - Wording: First word of description should always be a verb.
-  - Wording: "Constructs a/the" for all constructors
-  - Wording: "Returns ...." for all functions returning something except if the returned
-    value is not the significant for the duty of the method.
-- @throws, syntax: @throws ExceptionType if [your reason here], like::
-  * @throws ezcConfigurationIniFileNotWritable if the current location values``
-  * cannot be used for storage.
-- @param
-- @return, but only if there is something returned from the method.
-
-The following fields are optional:
-
-- A longer description of what the function does. If natural, mention the various
-  parameters. If used the description field must follow the brief description.
-- @see, if there are other related methods/functions.
-
-Example 1 (With object parameters)::
-
-  /**
-   * Returns the length of the line defined in the two dimensional space
-   * between $point1 and $point2.
-   *
-   * Example:
-   * <code>
-   * $point1 = new Point( 5, 10 );
-   * $point2 = new Point( 15, 42 );
-   *
-   * $length = getLength( $point1, $point2 );
-   * </code>
-   *
-   * @see getLength3D()
-   *
-   * @throws PointException if any of the points are imaginary.
-   * @param Point $point1
-   * @param Point $point2
-   * @return int
-   */
-  public function getLength2D( Point $point1, Point $point2 )
-  {
-
-Note how the parameters are not documented since they are already mentioned in the description.
-
-Example 2 (Same as above but with optional extra parameter and array arguments)::
-
-  /**
-   * Returns the length of the line defined in two dimensional space
-   * between point1 and point2.
-   *
-   * @param array $point1     Format array( 'x' => int, 'y' => int )
-   * @param array $point2     Format array( 'x' => int, 'y' => int )
-   * @param int   $multiplier Multiplies the result by the given factor.
-   * @return int
-   */
-
-Note how the additional optional parameter is documented since it is not mentioned in the
-normal description. Of course in this case you could choose to mention it there instead.
-
-Function parameter and return types
------------------------------------
-
-All parameters must be documented with at least their type, parameter name and short
-description. All returns should be documented with at least their type. If it is not
-obvious what the return value/parameter does with the short description, it should be
-described in the long description of the method, a description must be written. Do not add
-long descriptions of obvious parameters/return types if they are explained in the
-description text. This is to avoid cluttering the documentation with obvious stuff.
-
-Type names should be written as described on this page: http://php.net/language.types.
-
-Basically the allowed types are:
-- ``bool``
-- ``int``
-- ``float``
-- ``string``
-- ``array``
-- ``object`` (use class name)
-- ``resource``
-- ``mixed`` (avoid making functions that use mixed parameters/return types)
-
-If the type is ``array``, we must describe the requirements to the contents of the array.
-This is done by specifying the type for normal arrays or the expected key's and
-corresponding value type if it is a hash array.
-
-Example of normal array of integers::
-
-  array(int)
-
-Example of a hash array::
-
-  array(string=>valueType)
-
-Default values are auto documented, never document the default unless it is not obvious
-what it does.
-
-Long parameter descriptions must be formatted this way::
-
-  /**
-   * @param array(int) $somewhatLongerName
-   *        A long description of myParameter and it doesn't fit with the 79
-   *        characters.
-   */
-
-Properties
-----------
-
-The properties variable should be documented like this::
-
-  /**
-   * Holds the properties of this class.
-   *
-   * @var array(string=>mixed)
-   */
-
-Private classes
----------------
-
-If you are documenting a private class make sure to mark both the file and the class
-docblock with @access private. Documentation for these classes will not be generated for
-the end user documentation.
-
-It is important that private classes are not exposed anywhere within the public classes.
-
-phpDocumentor tags and required usage
--------------------------------------
-
-@apichange
-''''''''''
-FIXME: not determined yet. Would be interesting for the API, but needs rules.
-
-@copyright
-''''''''''
-Mandatory in any pagelevel doc block.
-
-Unless another copyright is explicitely required (it is the case for some extensions,
-the value must always be as follows::
-
-  @copyright Copyright (C) 1999-2011 eZ Systems AS. All rights reserved.
-
-FIXME: what about //EZP_COPYRIGHT// ? Can do ? ;)
-
-@deprecated
-'''''''''''
-
-Must be used when an items is deprecated. Apply at the largest possible level:
-- method/property level if a method/property is deprecated
-- class level if a class is deprecated, but not the whole page (unlikely)
-- page level if the whole page is deprecated (more likely than class level)
-
-The contents of the tag must give further indications of when an item was deprecated.
-The following format is to be used so that deprecations can easily be searched::
-
-  @deprecated deprecated since eZ Publish 4.5
-
-@license
-''''''''
-
-Must be added to every page level documentation block with the following contents::
-
-  @license GNU General Public License v2.0
-
-FIXME: what about //EZP_LICENSE// ? Can do ? ;)
-
-@version
-''''''''
-
-Required in every file *and* class documentation. Use the following::
-
-  @version //autogentag//
-
-FIXME: change to //EZP_VERSION// for consistency
-
-.._PHPDoc: http://manual.phpdoc.org/HTMLSmartyConverter/HandS/phpDocumentor/tutorial_phpDocumentor.pkg.html
+    /**
+     * Returns an instance of the class ezpExampleSingleton
+     *
+     * @return ezpExampleSingleton Instance of ezpExampleSingleton
+     */
+    public static function getInstance()
+    {
+        if ( is_null( self::$instance ) )
+        {
+            self::$instance = new ezpExampleSingleton();
+        }
+        return self::$instance;
+    }
 
 TODO
 ====
