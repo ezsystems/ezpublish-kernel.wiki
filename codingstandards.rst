@@ -854,7 +854,7 @@ Common mistakes
 '''''''''''''''
 
 Initializing arrays using square brackets
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤
 
 This syntax is counter productive::
 
@@ -868,7 +868,7 @@ This is preferred::
   $numbers = array( "one", "two", "three" );
 
 Using in_array() / array_search() where a hash table is more appropriate
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤
 
 This has too high a complexity (0(n))::
 
@@ -882,7 +882,7 @@ This is preferred::
 
 
 Using array_key_exists() to check if a key has value
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤
 
 This has O(n) complexity::
 
@@ -914,7 +914,7 @@ if the value is ``null``. Avoid setting array values to ``null`` if there is no 
 
 
 Using count() to see if array is empty or not instead of  using empty()
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤
 
 ``count()`` should be used to actually *count* items in a list.
 
@@ -939,7 +939,7 @@ Associative arrays (also called maps) are arrays for which the key has a meaning
   $bases = array( "binary" => 2, "octal" => 8, "decimal" => 10, "hexadecimal" => 16 );
 
 Merging maps
-^^^^^^^^^^^^
+¤¤¤¤¤¤¤¤¤¤¤¤
 
 Combining the data of two associative arrays (union) is done using the ``+``
 array operator::
@@ -974,7 +974,7 @@ Common mistakes with maps
 '''''''''''''''''''''''''
 
 Using array_merge() on associative arrays
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤¤
 
 This is not efficient::
 
