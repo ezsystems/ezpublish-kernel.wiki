@@ -226,7 +226,7 @@ Variables in strings are encouraged and SHOULD be used as they are more readable
 concatenated items. Curly brackets SHOULD be used around these variables to increase readability, especially around complex variables such as object properties. Remember that constants, class contants and methods can not be used this way::
 
   // bad
-  "This is a bad string with an" .  $object->property . " in it";
+  "This is a bad string with an" . ï¿½$object->property . " in it";
 
   // better
   "This is a good string with an $object->property in it";
@@ -417,14 +417,14 @@ This is the proposed alternative::
 Arrays
 ------
 
-PHP arrays are quite all purposes. They MAY serve as queues, stacks, sets, associative arrays, hashes, deques, lists,...
+PHP arrays are quite all purposes. They MAY serve asï¿½queues,ï¿½stacks,ï¿½sets,ï¿½associative arrays,ï¿½hashes,ï¿½deques,ï¿½lists,...
 
 It is important to use them accordingly to avoid suboptimal operations.
 
 Plain arrays
 ''''''''''''
 
-Arrays are a collection of ordered values which can be iterated and accessed through numeric indices mostly known as keys.
+Arrays are a collection of ordered values which can be iterated and accessed through numericï¿½indicesï¿½mostly known asï¿½keys.
 
 The creation of such arrays are mostly done using the array() construct.
 $numbers = array( "one", "two", "three" );
@@ -436,7 +436,7 @@ Adding elements SHOULD done with::
 This has the same effect as ``array_push( $numbers, "four" );`` but is way more
 readable.
 
-Combining the data of two arrays is done with array_merge()::
+Combining the data of two arrays is done withï¿½array_merge()::
 
   var_dump( array_merge(
       array( "a", "b", "c" ),
@@ -470,8 +470,8 @@ This is preferred::
 
   $numbers = array( "one", "two", "three" );
 
-Using in_array() / array_search() where a hash table is more appropriate
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Using in_array()/ array_search() where a hash table is more appropriate
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 This has too high a complexity (0(n))::
 
@@ -531,12 +531,12 @@ Good, use empty() which is several times faster and more readable::
 
   if( empty( $set ) )
   (..)
-  if ( !empty( $set ) )
+  if (ï¿½!empty( $set ) )
 
 Associative arrays
 ''''''''''''''''''
 
-Associative arrays (also called maps) are arrays for which the key has a meaning for the associated value::
+Associative arrays (also calledï¿½maps) are arrays for which the key has a meaning for the associated value::
 
   $numbers = array( 0 => "zero", 5 => "five", 10 => "ten" );
   $bases = array( "binary" => 2, "octal" => 8, "decimal" => 10, "hexadecimal" => 16 );
@@ -544,7 +544,7 @@ Associative arrays (also called maps) are arrays for which the key has a meaning
 Merging maps
 ^^^^^^^^^^^^
 
-Combining the data of two associative arrays (union) is done using the ``+``
+Combining the data of two associative arrays (union) is done using theï¿½``+``
 array operator::
 
   var_dump(
@@ -666,13 +666,13 @@ values. Common operations on sets are adding/removing elements, iterating over
 elements and checking about the presence of an element in the set.
 
 Those operations are commonly achieved with PHP's array implementation and functions
-like: `array_search()`, `in_array()` and `array_unique()`. However, those operations are O(n) which is *extremely expensive*.
+like:ï¿½`array_search()`,ï¿½`in_array()`ï¿½andï¿½`array_unique()`. However, those operations are O(n) which is *extremely expensive*.
 
 Instead of storing values in the value part of PHP's array, it is possible to store
 them in the key part. This has the benefit that uniqueness of elements is automatic
 and that checking about the presence of an element or removing one is O(1)::
 
-  // using a small piece of information != null in the value part
+  // using a small piece of informationï¿½!= null in the value part
   $set = array( 1 => true, 2 => true, 5 => true );
 
   $set[10] = true; // adding 10 to the set
@@ -680,11 +680,11 @@ and that checking about the presence of an element or removing one is O(1)::
   $isTwoPresent = isset( $set[2] ); // checking presence with isset
   unset( $set[1] ); // removing 1 from the set
 
-Important note: Because of the nature of PHP's array, the key can only
-store integers and strings and cannot handle values like booleans, float or objects
+Important note:ï¿½Because of the nature ofï¿½PHP's array, the key can only
+storeï¿½integersï¿½andï¿½stringsï¿½and cannot handle values like booleans, float or objects
 unless they are converted to a string representation.
 
-As of PHP 5.1, SplObjectStorage provides a mechanism that let you use it as a set of objects::
+As of PHP 5.1,ï¿½SplObjectStorageï¿½provides a mechanism that let you use it as a set of objects::
 
   $s = new SplObjectStorage();
 
@@ -712,7 +712,7 @@ Be strict
 ---------
 
 Be as strict and precise as possible when developing.
-Prefer ``===`` over ``==, when comparing strings, always use ``===``.
+Preferï¿½``===``ï¿½overï¿½``==, when comparing strings, always useï¿½``===``.
 
 Keep it compact
 ---------------
@@ -738,7 +738,7 @@ Avoid commented code
 We have version control system to discover what has been removed, don't keep code by
 commenting it.
 
-Blocks of commented code are confusing to those greping the code for class and
+Blocks of commented code are confusing to thoseï¿½grepingï¿½the code for class and
 function usage.
 
 Avoid ternary operator to return ``true``/``false`` or to achieve a cast
@@ -746,8 +746,8 @@ Avoid ternary operator to return ``true``/``false`` or to achieve a cast
 
 These are not required::
 
-  $value ? true : false;
-  $value ? 1 : 0;
+  $valueï¿½? trueï¿½: false;
+  $valueï¿½? 1ï¿½: 0;
 
 Use this instead::
 
