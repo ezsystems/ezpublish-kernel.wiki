@@ -1110,7 +1110,7 @@ Be strict
 ---------
 
 Be as strict and precise as possible when developing.
-Prefer ``===`` over ``==, when comparing strings, always use ``===``.
+Prefer ``===`` over ``==``, when comparing strings, always use ``===``.
 
 Keep it compact
 ---------------
