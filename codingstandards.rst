@@ -216,6 +216,8 @@ Empty lines
 One empty line SHOULD BE used to distinguish logical code entities. Variable names
 which is grouped should be indented to the same level.
 
+FIXME: There were some opposition (same motivation as for function arguments) to indent variables at the same level since it requires realigning when adding variables with a greater length. => bigger diffs => more conflicts => support more difficult.
+
 Example (using temporary variables (cfr. below) here for the sake of the example)::
 
   $hostname = "localhost";
@@ -1358,6 +1360,8 @@ Patterns
 
 Singletons
 ----------
+
+FIXME: Should we really use singleton over dependency injection knowing it makes unit testing much harder?
 
 Should use the following syntax::
 
