@@ -104,11 +104,11 @@ This is a general example of what eZ code must be formatted like::
        */
       public function __construct( $parameterOne, $parameterTwo = 'value' )
       {
-          if ( $parameterOne == '...' )
+          if ( $parameterOne === '...' )
           {
               // do this
           }
-          elseif ( $parameterOne == 'somestring' )
+          elseif ( $parameterOne === 'somestring' )
           {
               // do something else
           }
@@ -159,7 +159,7 @@ Start and end brackets MUST BE placed on the same column::
       // function body
   }
 
-  if ( $x == $y )
+  if ( $x === $y )
   {
       ..
   }
@@ -920,7 +920,7 @@ Using count() to see if array is empty or not instead of  using empty()
 
 This is bad::
 
-  if( count( $set ) == 0 )
+  if( count( $set ) === 0 )
   (..)
   if ( count( $set ) > 0 )
 
