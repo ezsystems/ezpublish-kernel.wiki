@@ -225,7 +225,7 @@ Example (using temporary variables (cfr. below) here for the sake of the example
   $user     = "root";
   $password = "pass";
 
-  $mysqli = new mysqli( $hostname, $user, $password, 'db_name', $port );
+  $mysqli = new MySQLi( $hostname, $user, $password, 'db_name', $port );
 
 Empty lines should not only appear empty, but they MUST also be empty. All space
 characters MUST BE removed. Unnecessary trailing white-spaces MUST also be removed.
