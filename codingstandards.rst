@@ -426,7 +426,7 @@ Control structures
 
 These are examples of how control structures MUST be formatted.
 
-Notice the space after the control structure name. This is different from functions, which NO NOT have a space after the function name.
+Notice the space after the control structure name. This is different from functions, which DO NOT have a space after the function name.
 
 PHP offers alternative syntaxes for these structures, but the alternatives SHOULD NOT
 be used.
