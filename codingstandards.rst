@@ -1469,7 +1469,4 @@ Should use the following syntax::
         return self::$instance;
     }
 
-TODO
-====
-
 .. _APIDocumentation: http://pubsvn2.ez.no
