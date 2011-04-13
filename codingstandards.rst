@@ -1263,8 +1263,6 @@ much sense in a given context other names should be found. These recommendations
 Specific elements
 -----------------
 
-Each element is explained below:
-
 Class names
 '''''''''''
 
@@ -1273,10 +1271,6 @@ for eZ Publish. Do not use more than five words for your names and make sure the
 not verbs but nouns.
 
 FIXME: what about eZ extensions prefix ? ezx ? What about autoloading then ?
-
-For exception classes we append "Exception" to the class name. We do not add a
-postfix for abstract classes, interfaces and structs unless an historical conflicts
-makes it impossible not to use one.
 
 All classes in one package should start with the same prefix, unless a class bundles
 multiple "main" classes into one package. Examples::
@@ -1295,6 +1289,32 @@ Other examples::
   ezpLocation, ezpLanguageSwitcher, ezpRestClient
 
 .. _UpperCamelCase: http://en.wikipedia.org/wiki/CamelCase
+
+
+Exception classes
+"""""""""""""""""
+
+For exception classes we append "Exception" to the class name.
+
+Abstract classes
+""""""""""""""""
+
+Interfaces
+""""""""""
+
+FIXME: the debate is still going on about how interfaces should be named:
+
+- the ezComponents CS state that interfaces (and abstract classes + structs shouldn't be postfixed). It makes it harder
+  to
+- in our current code, we either use no prefix, or ``ezpNameInterface``
+- some say that interfaces should be named starting with a capital I, but this breaks our CS/Namespace
+
+  - one argument is that it makes it easier to locate interfaces in an IDE with code search tools
+
+- an alternative would be ``ezpIName``, that doesn't break our CS/Namespace, and still helps locating interfaces in our classes
+- the last alternative is to decide that all interfaces should end up with ``Interface``
+
+The same applies to abstract classes, and maybe structs.
 
 Method names
 ''''''''''''
