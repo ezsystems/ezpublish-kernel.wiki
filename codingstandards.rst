@@ -39,7 +39,7 @@ Directory structure
 -------------------
 
 lib
----
+'''
 
 To be used for library items. Library items don't use the database or filesystem. They can implement tools that provide
 a way to access a storage system (database or filesystem), but aren't related to specific content.
@@ -56,7 +56,7 @@ The following ``@package`` and ``@subpackage`` headers must be used::
   * @subpackage libraryName
 
 kernel/classes, kernel/private/classes
---------------------------------------
+''''''''''''''''''''''''''''''''''''''
 
 The root level of this folder contains general kernel classes. Most of them will be eZPersistentObject implementations.
 Other eZ Publish, business layer related files will go there.
@@ -74,7 +74,7 @@ The following ``@package`` header must be used::
 
 
 kernel/classes/datatypes
-------------------------
+''''''''''''''''''''''''
 
 This is where the default system datatypes are to be placed.
 
@@ -91,7 +91,7 @@ The following ``@package`` and ``@subpackage`` headers must be used::
     @subpackage datatypes
 
 kernel/classes/workflowtypes
-----------------------------
+''''''''''''''''''''''''''''
 
 This is where the default system workflow events are to be placed.
 
@@ -101,7 +101,7 @@ The following structure must be used::
 
 
 kernel/*
---------
+''''''''
 
 This is the structure for eZ Publish modules. The following structure has to be used::
 
@@ -114,9 +114,6 @@ The following ``@package`` and ``@subpackage`` headers must be used::
 
     @package kernel
     @subpackage <moduleName>
-
-Other folders
--------------
 
 kernel/classes/clusterfilehandlers & kernel/private/classes/clusterfilehandlers
 '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
