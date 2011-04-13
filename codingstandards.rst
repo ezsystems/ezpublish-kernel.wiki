@@ -9,7 +9,7 @@ eZ coding standards & guidelines
 :Contact: bd@ez.no
 :Revision: 1
 :Date: 2011-04-01
-:Copyright: FIXME: TBD (Creative Commons ?)
+:Copyright: RFC: TBD (Creative Commons ?)
 
 These coding standards are the foundations to the eZ consistent, readable code. They must be read, known and followed by
 every eZ Publish internal developer & contributor.
@@ -38,7 +38,7 @@ Indenting MUST use 4 spaces. Real tab characters MUST NOT be used.
 Directory structure
 -------------------
 
-FIXME: TODO
+RFC: TODO
 lib
 kernel/classes
 datatypes
@@ -70,9 +70,9 @@ All files must start with the following header::
 ``//autogentag//`` will be automatically replaced by the build
 system with the matching, up-to-date strings.
 
-FIXME: is //EZP_COPYRIGHT// possible ?
-FIXME: can //EZP_LICENSE// be added as a replacement for .php files ?
-FIXME: can we add //EZP_VERSION// as an equivalent of //autogentag// for consistency
+RFC: is //EZP_COPYRIGHT// possible ?
+RFC: can //EZP_LICENSE// be added as a replacement for .php files ?
+RFC: can we add //EZP_VERSION// as an equivalent of //autogentag// for consistency
 
 See the Documentation chapter for details about ``@package`` and ``@subpackage``.
 
@@ -216,7 +216,7 @@ Empty lines
 One empty line SHOULD BE used to distinguish logical code entities. Variable names
 which is grouped should be indented to the same level.
 
-FIXME: There were some opposition (same motivation as for function arguments) to indent variables at the same level since it requires realigning when adding variables with a greater length. => bigger diffs => more conflicts => support more difficult.
+RFC: There were some opposition (same motivation as for function arguments) to indent variables at the same level since it requires realigning when adding variables with a greater length. => bigger diffs => more conflicts => support more difficult.
 
 Example (using temporary variables (cfr. below) here for the sake of the example)::
 
@@ -274,7 +274,7 @@ Rather than concatenating multiple strings, you SHOULD use the `heredoc
   EOT;
     }
 
-FIXME! Remember that variables are expanded in heredoc code just like in double quote
+RFC! Remember that variables are expanded in heredoc code just like in double quote
 strings. Both single and double quotes can be used without any escaping.
 
 Variables in strings
@@ -439,11 +439,11 @@ APIDocumentation_.
 
 They only allow letters, digits, _ and -.
 
-Both tags can be page-level or class-level (FIXME: link to the PHPDoc documentation page about these). A page level tag
+Both tags can be page-level or class-level (RFC: link to the PHPDoc documentation page about these). A page level tag
 is located on top of the file. A class level tag is located right above the class definition. A file can contain both:
 if located at page-level, the tag applies to all the items in the file. If applied at class-leve, it applies to the class it is present for.
 
-The subpackages list is a very rough draft. FIXME: define them !
+The subpackages list is a very rough draft. RFC: define them !
 
 @package
 ''''''''
@@ -511,12 +511,12 @@ The following fields are required:
 - A brief one line description of the class.
 - An extensive description of the class. Use examples, embedded with <code></code>,
   unless it is obvious how to use the class (obvious to others, not you).
-- ``@package`` (FIXME: document packages toroughly)
-- ``@version`` (FIXME: do we need this ?)
+- ``@package`` (RFC: document packages toroughly)
+- ``@version`` (RFC: do we need this ?)
 
 The following fields are optional:
 
-- ``@tutorial``, if there are relevant tutorials (FIXME: do we want this ?)
+- ``@tutorial``, if there are relevant tutorials (RFC: do we want this ?)
 - ``@see``, if this class has related classes
 - ``@property``/``@property-read``/``@property-write`` are used to document properties
   of normal and Option Class.
@@ -547,7 +547,7 @@ Properties
 ----------
 
 This describes a new way of documenting properties, something that phpDocumentor does not
-yet understand directly. However, our patched version does (FIXME: does it for eZ ?).
+yet understand directly. However, our patched version does (RFC: does it for eZ ?).
 
 Properties are documented in the class' docblock, and not with the __set() and __get()
 methods. Documentation of properties goes as follows::
@@ -585,7 +585,7 @@ The following fields are required:
 
 - ``@throws``, syntax: ``@throws ExceptionType if [your reason here]``, like::
 
-  * ``@throws`` ezcConfigurationIniFileNotWritable if the current location values cannot be used for storage.
+  * @throws ezcConfigurationIniFileNotWritable if the current location values cannot be used for storage.
 
 - ``@param``
 - ``@return``, but only if there is something returned from the method.
@@ -680,7 +680,7 @@ phpDocumentor tags and required usage
 
 @apichange
 ''''''''''
-FIXME: not determined yet. Would be interesting for the API, but needs rules.
+RFC: not determined yet. Would be interesting for the API, but needs rules.
 
 @copyright
 ''''''''''
@@ -691,7 +691,7 @@ the value must always be as follows::
 
   * @copyright Copyright (C) 1999-2011 eZ Systems AS. All rights reserved.
 
-FIXME: what about //EZP_COPYRIGHT// ? Can do ? ;)
+RFC: what about //EZP_COPYRIGHT// ? Can do ? ;)
 
 @deprecated
 '''''''''''
@@ -713,7 +713,7 @@ Must be added to every page level documentation block with the following content
 
   @license GNU General Public License v2.0
 
-FIXME: what about //EZP_LICENSE// ? Can do ? ;)
+RFC: what about //EZP_LICENSE// ? Can do ? ;)
 
 @version
 ''''''''
@@ -722,7 +722,7 @@ Required in every file *and* class documentation. Use the following::
 
   @version //autogentag//
 
-FIXME: change to //EZP_VERSION// for consistency
+RFC: change to //EZP_VERSION// for consistency
 
 Implementation guidelines
 =========================
@@ -733,7 +733,7 @@ that the same problems are solved with the same solutions.
 Exceptions
 ----------
 
-One class per error type. Every exception descends from the ezpException (FIXME:
+One class per error type. Every exception descends from the ezpException (RFC:
 write it !) class. The ezpBaseException class must not be used in eZ Publish.
 
 Similar errors can be grouped in one abstract exception class::
@@ -755,8 +755,8 @@ Similar errors can be grouped in one abstract exception class::
 Exceptions are thrown with only their parameters. The exception class is responsible
 for preparing and formatting the message.
 
-FIXME: ezpException, or ezpBaseException ?
-FIXME: what about splException ? Use ?
+RFC: ezpException, or ezpBaseException ?
+RFC: what about splException ? Use ?
 
 Functions
 ---------
@@ -779,7 +779,7 @@ The syntax of functions are showed in the snipped below::
 
 No functions SHOULD offer more than seven arguments.
 
-FIXME: Move to formatting
+RFC: Move to formatting
 When many arguments need to be passed to a function, you SHOULD split them over multiple lines. In this case, the first
 argument should appear on the next line with one additional level of indentation. Ending parentheses are aligned with
 the start of the related keyword::
@@ -798,7 +798,7 @@ the start of the related keyword::
       )
   );
 
-FIXME: The placement of the ending parenthesis is still under discussion.
+RFC: The placement of the ending parenthesis is still under discussion.
 This is the proposed alternative::
 
   $aResult = aClass::instance()
@@ -811,7 +811,7 @@ This is the proposed alternative::
           "Hi!",
           embeddedCall() ) );
 
-FIXME: endmove
+RFC: endmove
 
 Arrays
 ------
@@ -1084,7 +1084,8 @@ Important note: Because of the nature of PHP's array, the key can only
 store integers and strings and cannot handle values like booleans, float or objects
 unless they are converted to a string representation.
 
-As of PHP 5.1, SplObjectStorage provides a mechanism that let you use it as a set of objects::
+
+As of PHP 5.1, ``SplObjectStorage`` provides a mechanism that let you use it as a set of objects::
 
   $s = new SplObjectStorage();
 
@@ -1133,6 +1134,22 @@ could be simplified::
       // ...
   }
 
+Do not use the ``@`` operator
+-----------------------------
+
+While it can be useful to hide an error we know might happen, it can have very nasty side effects::
+
+    $db = mysql_connect( ... );
+    if ( !$db )
+    {
+        ...
+    }
+
+While the test will ensure that no database calls are made if the connection fails, what happens if PHP isn't compiled
+with MySQL ? A silent fatal error will occur, and it will be hell to trace down.
+
+Handling of PHP errors with exceptions can help catching these errors if required.
+
 Avoid commented code
 --------------------
 
@@ -1141,6 +1158,15 @@ commenting it.
 
 Blocks of commented code are confusing to those greping the code for class and
 function usage.
+
+Avoid references
+----------------
+
+Lots of references can be found throughout legacy eZ Publish 3.x code. There were no alternatives at that time when
+writing OO code. PHP5 doesn't need them anymore in most situations.
+
+Only use them if you actually *want* to pass parameter by reference (an array sorting callback, for instance), but
+limit their usage as much as possible.
 
 Avoid ternary operator to return ``true``/``false`` or to achieve a cast
 ------------------------------------------------------------------------
@@ -1173,11 +1199,8 @@ This makes much more sense::
 
   return (bool)condition;
 
-Avoid using temporary variables, it doesn't make the code more readable
------------------------------------------------------------------------
-
-FIXME: I disagree when no temporary variable means a method used in the
-       string, requiring concatenation
+Limit usage of temporary variables. They don't always make code more readable
+-----------------------------------------------------------------------------
 
 With temporary variables::
 
@@ -1194,7 +1217,7 @@ With temporary variables::
   $result = $db->arrayQuery( $query );
   $resCount = count( $result );
 
-versus::
+Without temporary variables::
 
   $resCount = count(
       $db->arrayQuery(
@@ -1207,15 +1230,50 @@ versus::
                   )
               );
 
-Second example clearly indicates we are creating variable ``$resCount``. In the first
-one, it's not obvious which variables comes out from the block. Extra searches on
+The second example clearly indicates we are creating variable ``$resCount``.
+
+In the first pne, it's not obvious which variables comes out from the block. Extra searches on
 variables' name would be required to figure out the exact scope of each of them and
 in the case of $resCount not being needed anymore, removing it and its temporary
 variables would be a tedious task. Furthermore, even if PHP is using a copy-on-write
 mechanism, it helps keeping the memory usage low by avoiding GC work.
 
+In order to increase readability, some temporary variables may be used in that way::
+
+  $version = (int) $version;
+  $langString = $db->escapeString( $lang );
+  $languageId = $this->attribute( 'initial_language_id' );
+
+  $resCount = count(
+      $db->arrayQuery(
+          "SELECT name, content_translation
+              FROM ezcontentobject_name
+              WHERE contentobject_id = '$contentObjectID'
+                  AND content_version = '$version'
+                  AND ( content_translation = '$langString' OR
+                      language_id = '$languageId' )"
+                  )
+              );
+  unset ( $langString, $languageId );
+
+The most important part is to avoid as much as possible to create very large temporary variables. If they are required,
+they should be unset as soon as possible.
+
+Limit dependencies
+------------------
+
+Dependencies make it harder to test and debug code. Pass objects as parameters or options to other objects and make
+them interact this way. The ezComponents with their TieIn approach are a very good example of loose coupling.
+
+Always have xdebug enabled while developing
+-------------------------------------------
+
+It will highlight mistakes you would otherwise miss, and will help you debug them.
+
+Interactive debugging through it plus DBGp can also be a huge time saver and quality improvement.
+
 Recommended naming scheme
--------------------------
+=========================
 
 To ensure consistency throughout all components the following naming conventions should be used. If the names don't make
 much sense in a given context other names should be found. These recommendations can also be used as prefix/suffix, e.g.
@@ -1270,7 +1328,7 @@ Classes are named using UpperCamelCase_ and are always prefixed with ezp which s
 for eZ Publish. Do not use more than five words for your names and make sure they are
 not verbs but nouns.
 
-FIXME: what about eZ extensions prefix ? ezx ? What about autoloading then ?
+RFC: what about eZ extensions prefix ? ezx ? What about autoloading then ?
 
 All classes in one package should start with the same prefix, unless a class bundles
 multiple "main" classes into one package. Examples::
@@ -1302,7 +1360,7 @@ Abstract classes
 Interfaces
 """"""""""
 
-FIXME: the debate is still going on about how interfaces should be named:
+RFC: the debate is still going on about how interfaces should be named:
 
 - the ezComponents CS state that interfaces (and abstract classes + structs shouldn't be postfixed). It makes it harder
   to
@@ -1381,7 +1439,7 @@ Patterns
 Singletons
 ----------
 
-FIXME: Should we really use singleton over dependency injection knowing it makes unit testing much harder?
+RFC: Should we really use singleton over dependency injection knowing it makes unit testing much harder?
 
 Should use the following syntax::
 
@@ -1413,16 +1471,5 @@ Should use the following syntax::
 
 TODO
 ====
-
-- Do not use @
-  Provide alternatives
-- Do not use references except for excellent reasons
-  If you do so, you need to document why a reference was required
-  Remember that objects do NOT need to be passed as references anymore
-  See clone $objecet
-- Limit dependencies
-- Do not use global constants. Constants must belong to a class.
-- Always develop with xdebug enabled
-- Dependency injection from ezc
 
 .. _APIDocumentation: http://pubsvn2.ez.no
