@@ -27,8 +27,8 @@ Naming
 
 Files MUST be named in lower-case, and MUST NOT use any separators (dashes, spaces,
 underscores).
-PHP files MUST use the .php extension
-Template files MUST use the .tpl extension.
+PHP files MUST use the ``.php`` extension
+Template files MUST use the ``.tpl`` extension.
 
 Indenting
 ---------
@@ -38,14 +38,125 @@ Indenting MUST use 4 spaces. Real tab characters MUST NOT be used.
 Directory structure
 -------------------
 
-RFC: TODO
 lib
-kernel/classes
-datatypes
-workflowtypes
-...
-kernel/private/classes
-kernel/* (modules)
+---
+
+To be used for library items. Library items don't use the database or filesystem. They can implement tools that provide
+a way to access a storage system (database or filesystem), but aren't related to specific content.
+
+The following structure should be used::
+
+    lib/<libraryName>/classes/<libraryFile>.php
+
+All new library files must be unit tested.
+
+The following ``@package`` and ``@subpackage`` headers must be used::
+
+  * @package lib
+  * @subpackage libraryName
+
+kernel/classes, kernel/private/classes
+--------------------------------------
+
+The root level of this folder contains general kernel classes. Most of them will be eZPersistentObject implementations.
+Other eZ Publish, business layer related files will go there.
+
+``kernel/private/classes`` should be used for items that aren't considered public and/or may suffer API changes in the
+near future.
+
+The following structure should be used::
+
+    kernel/[private/]classes/<classNameInLowerCase>.php
+
+The following ``@package`` header must be used::
+
+  * @package kernel
+
+
+kernel/classes/datatypes
+------------------------
+
+This is where the default system datatypes are to be placed.
+
+The following structure must be used::
+
+    kernel/classes/datatypes/<datatypename>/<datatypename>type.php
+
+Other classes & files used by the datatype should be placed in the same folder. This for example applies to persistent
+object classes used by the datatype. Common libraries that could be re-used should be placed in ``lib/``.
+
+The following ``@package`` and ``@subpackage`` headers must be used::
+
+    @package kernel
+    @subpackage datatypes
+
+kernel/classes/workflowtypes
+----------------------------
+
+This is where the default system workflow events are to be placed.
+
+The following structure must be used::
+
+    kernel/classes/workflowtypes/event/<eventName>/<eventName>type.php
+
+
+kernel/*
+--------
+
+This is the structure for eZ Publish modules. The following structure has to be used::
+
+    kernel/<moduleName>/module.php // views definition
+    kernel/<moduleName>/function_definition.php // fetch functions definition
+    kernel/<moduleName>/ez<moduleName>operationcollection.php // module operations, if applicable
+    kernel/<moduleName>/ez<moduleName>functioncollection.php // fetch functions implementations
+
+The following ``@package`` and ``@subpackage`` headers must be used::
+
+    @package kernel
+    @subpackage <moduleName>
+
+Other folders
+-------------
+
+kernel/classes/clusterfilehandlers & kernel/private/classes/clusterfilehandlers
+'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+This is where cluster file handlers are located.
+
+@package and @subpackage::
+
+    @package kernel
+    @subpackage clustering
+
+kernel/classes/notification/event
+'''''''''''''''''''''''''''''''''
+
+Notification events handlers.
+
+@package and @subpackage::
+
+    @package kernel
+    @subpackage notification
+
+kernel/classes/collaborationhandlers
+''''''''''''''''''''''''''''''''''''
+
+Collaboration handlers.
+
+@package and @subpackage::
+
+    @package kernel
+    @subpackage collaboration
+
+kernel/classes/vathandlers
+''''''''''''''''''''''''''
+
+VAT handlers (used by the ezprice datatype and the webshop).
+
+@package and @subpackage::
+
+    @package kernel
+    @subpackage vat
 
 Encoding
 --------
@@ -274,7 +385,7 @@ Rather than concatenating multiple strings, you SHOULD use the `heredoc
   EOT;
     }
 
-RFC! Remember that variables are expanded in heredoc code just like in double quote
+Remember that variables are expanded in heredoc code just like in double quote
 strings. Both single and double quotes can be used without any escaping.
 
 Variables in strings
@@ -443,7 +554,7 @@ Both tags can be page-level or class-level (RFC: link to the PHPDoc documentatio
 is located on top of the file. A class level tag is located right above the class definition. A file can contain both:
 if located at page-level, the tag applies to all the items in the file. If applied at class-leve, it applies to the class it is present for.
 
-The subpackages list is a very rough draft. RFC: define them !
+The subpackages list is a non exhaustive list, and suggestions for more are welcome.
 
 @package
 ''''''''
@@ -463,11 +574,12 @@ huge. Note that subpackages aren't cross-package, unlike what one would think. A
 
 Currently accepted @subpackage values:
 
-- ``@subpackage Tests``
-- ``@subpackage Datatypes``
-- ``@subpackage Workflow``
-- ``@package Notification``
-- ``@package Content`` for everything about the content engine that is not datatypes or workflows
+- ``@subpackage tests``
+- ``@subpackage datatypes``
+- ``@subpackage workflow``
+- ``@subpackage notification``
+- ``@subpackage clustering``
+- ``@subpackage content`` for everything about the content engine that is not datatypes or workflows
 
 
 Types
@@ -511,12 +623,11 @@ The following fields are required:
 - A brief one line description of the class.
 - An extensive description of the class. Use examples, embedded with <code></code>,
   unless it is obvious how to use the class (obvious to others, not you).
-- ``@package`` (RFC: document packages toroughly)
-- ``@version`` (RFC: do we need this ?)
+- ``@package``
 
 The following fields are optional:
 
-- ``@tutorial``, if there are relevant tutorials (RFC: do we want this ?)
+- ``@tutorial``, if there are relevant tutorials (RFC: do we want to use it ? If yes, must decide on a template)
 - ``@see``, if this class has related classes
 - ``@property``/``@property-read``/``@property-write`` are used to document properties
   of normal and Option Class.
@@ -680,10 +791,12 @@ phpDocumentor tags and required usage
 
 @apichange
 ''''''''''
+
 RFC: not determined yet. Would be interesting for the API, but needs rules.
 
 @copyright
 ''''''''''
+
 Mandatory in any pagelevel doc block.
 
 Unless another copyright is explicitely required (it is the case for some extensions,
@@ -733,8 +846,8 @@ that the same problems are solved with the same solutions.
 Exceptions
 ----------
 
-One class per error type. Every exception descends from the ezpException (RFC:
-write it !) class. The ezpBaseException class must not be used in eZ Publish.
+One class per error type. Every exception descends from the ezpException
+(RFC: write it !) class. The ezpBaseException class must not be used in eZ Publish.
 
 Similar errors can be grouped in one abstract exception class::
 
@@ -779,7 +892,6 @@ The syntax of functions are showed in the snipped below::
 
 No functions SHOULD offer more than seven arguments.
 
-RFC: Move to formatting
 When many arguments need to be passed to a function, you SHOULD split them over multiple lines. In this case, the first
 argument should appear on the next line with one additional level of indentation. Ending parentheses are aligned with
 the start of the related keyword::
@@ -797,21 +909,6 @@ the start of the related keyword::
           embeddedCall()
       )
   );
-
-RFC: The placement of the ending parenthesis is still under discussion.
-This is the proposed alternative::
-
-  $aResult = aClass::instance()
-      ->function1(
-          "First argument function",
-          array(
-              "Hello",
-              "World" ) )
-      ->chainedFunction(
-          "Hi!",
-          embeddedCall() ) );
-
-RFC: endmove
 
 Arrays
 ------
@@ -1363,7 +1460,7 @@ Interfaces
 RFC: the debate is still going on about how interfaces should be named:
 
 - the ezComponents CS state that interfaces (and abstract classes + structs shouldn't be postfixed). It makes it harder
-  to
+  to identify them.
 - in our current code, we either use no prefix, or ``ezpNameInterface``
 - some say that interfaces should be named starting with a capital I, but this breaks our CS/Namespace
 
@@ -1432,8 +1529,8 @@ Prefer *``echo``* over ``print``, and *``require_once``* over ``include, ``inclu
 
 Although none of the "inclusion" functions should be used at all in normal code due to autoloading.
 
-Patterns
-========
+Common patterns
+===============
 
 Singletons
 ----------
