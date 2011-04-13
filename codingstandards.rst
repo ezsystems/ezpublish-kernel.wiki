@@ -1428,10 +1428,9 @@ Use them without parenthesis, like::
   clone $class;
   break 2;
 
-Prefer ``echo`` over ``print``, and ``require_once`` over ``include, ``include_once`` and ``require``.
+Prefer *``echo``* over ``print``, and *``require_once``* over ``include, ``include_once`` and ``require``.
 
-Although none of the "inclusion" functions should be used at all in normal code
-due to autoloading.
+Although none of the "inclusion" functions should be used at all in normal code due to autoloading.
 
 Patterns
 ========
@@ -1439,9 +1438,10 @@ Patterns
 Singletons
 ----------
 
-RFC: Should we really use singleton over dependency injection knowing it makes unit testing much harder?
+Note: it is being discussed wether we should or not use singleton and not dependency injection, as singleton makes
+testing *much* harder.
 
-Should use the following syntax::
+However, the following ccode should be used when implemeting the singleton pattern::
 
     /**
      * @param ezpExampleSingleton Instance
