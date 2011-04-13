@@ -389,7 +389,9 @@ Variables in strings
 ''''''''''''''''''''
 
 Variables in strings are encouraged and SHOULD be used as they are more readable than
-concatenated items. Curly brackets SHOULD be used around these variables to increase readability, especially around complex variables such as object properties. Remember that constants, class contants and methods can not be used this way::
+concatenated items. Curly brackets SHOULD be used around these variables to increase readability, especially around
+complex variables such as object properties. Remember that constants, class constants and methods can not be used
+this way::
 
   // bad
   "This is a bad string with an" .  $object->property . " in it";
