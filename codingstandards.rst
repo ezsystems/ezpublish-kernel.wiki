@@ -1328,7 +1328,7 @@ Without temporary variables::
 
 The second example clearly indicates we are creating variable ``$resCount``.
 
-In the first pne, it's not obvious which variables comes out from the block. Extra searches on
+In the first one, it's not obvious which variables comes out from the block. Extra searches on
 variables' name would be required to figure out the exact scope of each of them and
 in the case of $resCount not being needed anymore, removing it and its temporary
 variables would be a tedious task. Furthermore, even if PHP is using a copy-on-write
@@ -1537,7 +1537,7 @@ Singletons
 Note: it is being discussed wether we should or not use singleton and not dependency injection, as singleton makes
 testing *much* harder.
 
-However, the following ccode should be used when implemeting the singleton pattern::
+However, the following code should be used when implemeting the singleton pattern::
 
     /**
      * @param ezpExampleSingleton Instance
