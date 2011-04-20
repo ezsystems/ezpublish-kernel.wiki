@@ -345,7 +345,7 @@ Strings
 -------
 
 PHP overall provides three types of strings format: double quoted, single quoted and
-heredoc syntax. More informations about all three can be found in the `official
+heredoc syntax. More information about all three can be found in the `official
 strings documentation <http://php.net/language.types.string>`_.
 
 Default: double quotes
@@ -535,7 +535,7 @@ Example::
 Documentation
 =============
 
-Torough documentation is required for every class, method and property.
+Thorough documentation is required for every class, method and property.
 It is to be written using the PHPDoc_ format.
 
 .. _PHPDoc: http://manual.phpdoc.org/HTMLSmartyConverter/HandS/phpDocumentor/tutorial_phpDocumentor.pkg.html
@@ -551,7 +551,7 @@ They only allow letters, digits, _ and -.
 
 Both tags can be page-level or class-level (RFC: link to the PHPDoc documentation page about these). A page level tag
 is located on top of the file. A class level tag is located right above the class definition. A file can contain both:
-if located at page-level, the tag applies to all the items in the file. If applied at class-leve, it applies to the class it is present for.
+if located at page-level, the tag applies to all the items in the file. If applied at class-level, it applies to the class it is present for.
 
 The subpackages list is a non exhaustive list, and suggestions for more are welcome.
 
@@ -798,7 +798,7 @@ RFC: not determined yet. Would be interesting for the API, but needs rules.
 
 Mandatory in any pagelevel doc block.
 
-Unless another copyright is explicitely required (it is the case for some extensions,
+Unless another copyright is explicitly required (it is the case for some extensions,
 the value must always be as follows::
 
   * @copyright Copyright (C) 1999-2011 eZ Systems AS. All rights reserved.
@@ -839,7 +839,7 @@ RFC: change to //EZP_VERSION// for consistency
 Implementation guidelines
 =========================
 
-While this chapter is by no means a strict perimeter of what can and can't be used, a consitent implementation requires
+While this chapter is by no means a strict perimeter of what can and can't be used, a consistent implementation requires
 that the same problems are solved with the same solutions.
 
 Exceptions
@@ -999,7 +999,7 @@ complexity::
       return $set[2];
   }
 
-**Importante note**: ``isset()`` will return true if a key isset but contains the
+**Important note**: ``isset()`` will return true if a key isset but contains the
 value ``null``::
 
   $set = array( 1 => null, 2 => null );
@@ -1053,7 +1053,7 @@ array operator::
       ["d"]=> int(5)
   }
 
-Value from the left operand will take precedence and won't be overriden. A good example of union is to apply default
+Value from the left operand will take precedence and won't be overridden. A good example of union is to apply default
 values to an associative array of parameters::
 
   $params = array( "host" => "myhost", "pass" => "mypass" );
@@ -1534,10 +1534,10 @@ Common patterns
 Singletons
 ----------
 
-Note: it is being discussed wether we should or not use singleton and not dependency injection, as singleton makes
+Note: it is being discussed whether we should or not use singleton and not dependency injection, as singleton makes
 testing *much* harder.
 
-However, the following code should be used when implemeting the singleton pattern::
+However, the following code should be used when implementing the singleton pattern::
 
     /**
      * @param ezpExampleSingleton Instance
