@@ -7,15 +7,20 @@ eZ coding standards & guidelines
 :Author: Bertrand Dunogier (this version)
 :Contributors: Patrick Allaert
 :Contact: bd@ez.no
-:Revision: 1
-:Date: 2011-04-01
+:Revision: 2
+:Date: 2011-05-05
 :Copyright: RFC: TBD (Creative Commons ?)
 
 These coding standards are the foundations to the eZ consistent, readable code. They must be read, known and followed by
-every eZ Publish internal developer & contributor.
+every eZ Publish developer & contributor, internal as well as external.
 
 They are based on the eZ Components coding standards (http://ezcomponents.org/contributing/coding_standards) as well as
 on the work realized by Patrick Allaert.
+
+Note that they are mostly based on the current eZ Publish version 
+(4.4/4.5 as of writing), and therefore don’t reflect everything we
+will use in the close or remote future. They will evolve as our
+methodologies are updated, for instance when we introduce namespaces.
 
 .. contents:: Table of Contents
 
@@ -61,11 +66,11 @@ kernel/classes, kernel/private/classes
 The root level of this folder contains general kernel classes. Most of them will be eZPersistentObject implementations.
 Other eZ Publish, business layer related files will go there.
 
-``kernel/private/classes`` should be used for items that aren't considered public and/or may suffer API changes in the
+``kernel/private/classes`` should be used for items that aren't APIU stable yet, and may therefore suffer API changes in the
 near future.
 
 The following structure should be used::
-
+    
     kernel/[private/]classes/<classNameInLowerCase>.php
 
 The following ``@package`` header must be used::
@@ -121,7 +126,7 @@ kernel/classes/clusterfilehandlers & kernel/private/classes/clusterfilehandlers
 This is where cluster file handlers are located.
 
 @package and @subpackage::
-
+    
     @package kernel
     @subpackage clustering
 
@@ -131,7 +136,7 @@ kernel/classes/notification/event
 Notification events handlers.
 
 @package and @subpackage::
-
+    
     @package kernel
     @subpackage notification
 
@@ -141,7 +146,7 @@ kernel/classes/collaborationhandlers
 Collaboration handlers.
 
 @package and @subpackage::
-
+    
     @package kernel
     @subpackage collaboration
 
@@ -151,7 +156,7 @@ kernel/classes/vathandlers
 VAT handlers (used by the ezprice datatype and the webshop).
 
 @package and @subpackage::
-
+    
     @package kernel
     @subpackage vat
 
@@ -159,6 +164,8 @@ Encoding
 --------
 
 All text files must be encoded as UTF-8 (without byte-order-mark).
+
+Note about BOM: Byte Order Mark is a specific unicode character used to signify the end of the file without specific metadata or explicit marker (like XML). As UTF-8 is by design ASCII back compatible and the BOM isn’t, it isn’t recommended with this character set. More details on http://en.wikipedia.org/wiki/Byte_order_mark.
 
 Headers
 -------
@@ -169,7 +176,7 @@ All files must start with the following header::
    * File containing the eZAutoloadGenerator class.
    *
    * @copyright Copyright (C) 1999-2011 eZ Systems AS. All rights reserved.
-   * @license GNU General Public License v2.0
+   * @license http://www.gnu.org/licenses/gpl-2.0.txt GNU General Public License v2
    * @version //autogentag//
    * @package <Package>
    * @subpackage <SubPackage>
@@ -178,9 +185,10 @@ All files must start with the following header::
 ``//autogentag//`` will be automatically replaced by the build
 system with the matching, up-to-date strings.
 
-RFC: is //EZP_COPYRIGHT// possible ?
-RFC: can //EZP_LICENSE// be added as a replacement for .php files ?
-RFC: can we add //EZP_VERSION// as an equivalent of //autogentag// for consistency
+Note that @license and @copyright are updated/sanitized during build:
+
+- @license (.*) is replaced with “@license <correct license string>”
+- @copyright Copyright (C) 1999-2011 is changed so that the second year is always up-to-date.
 
 See the Documentation chapter for details about ``@package`` and ``@subpackage``.
 
@@ -200,10 +208,30 @@ This is a general example of what eZ code must be formatted like::
    * @subpackage Formatting
    */
 
+  /**
+   * Formatting example class
+   *
+   * This class shows how the most common code items are to be
+   * formatted and documented.
+   *
+   * <code>
+   * $codeFormatting = new ezpFormattingExample( true, ‘foobar’ );
+   * // more code here
+   * </code>
+   *
+   * @property string $x A dynamic read/write property
+   * @property-read bool $isPropertlyFormatted
+   *                A dynamic read only property with a longer 
+   *                documentation message
+   * @property-write string $foo A dynamic write property
+   * @package Examples
+   * @subpackage Formatting
+   */
   class ezpFormattingExample
   {
       /**
        * Constructs an ezpFormattingExample that is used in the documentation
+
        * @param bool $parameterOne a boolean parameter
        * @param string $parameterTwo
        *        A string parameter that has a long documentation string
@@ -285,7 +313,7 @@ Start and end brackets MUST BE placed on the same column::
       function foo( )
       {
           ..
-      }
+      } // function foo( )
   }
 
 An extra comment reminding what opening item is matched MAY be added after a closing
@@ -344,9 +372,9 @@ sight, as it may induce confusion for readers.
 Strings
 -------
 
-PHP overall provides three types of strings format: double quoted, single quoted and
-heredoc syntax. More information about all three can be found in the `official
-strings documentation <http://php.net/language.types.string>`_.
+PHP overall provides three types of strings format: double quoted, single quoted, heredoc and nowdoc syntax.
+More informations about all three can be found in the `official strings documentation 
+http://php.net/language.types.string>`_.
 
 Default: double quotes
 ''''''''''''''''''''''
@@ -360,8 +388,8 @@ By default, you SHOULD use double quoted strings::
 Single quotes to avoid escaping
 '''''''''''''''''''''''''''''''
 
-If your string contains double quotes, you MAY use single quoted strings to avoid
-escaping and thus maintain maximum readability::
+If your string contains double quotes, you MAY use single quoted 
+strings to avoid escaping and thus maintain maximum readability::
 
   'Identifiers like "foo", "bar" and "baz" are often used by developers!';
 
@@ -401,6 +429,11 @@ this way::
 
   // best
   "This is a good string with an {$object->property} in it";
+
+Conclusion
+''''''''''
+
+Double quotes are overall preferred, even though single ones may be used. In any case, don’t spend time changing quotes in existing code, as it won’t make a huge performance difference.
 
 Booleans and null
 -----------------
@@ -491,13 +524,13 @@ Remember *not* to run code within the conditional (second) part of the for loop.
 This gets interpreted at each run::
 
   // bad
-  for( $i = 0; $i < count( $array ); $i++ )
+  for ( $i = 0; $i < count( $array ); $i++ )
   {
       ...
   }
 
   // good
-  for( $i = 0, $count = count( $array ); $i < $count; $i++ )
+  for ( $i = 0, $count = count( $array ); $i < $count; $i++ )
   {
       ...
   }
@@ -535,7 +568,7 @@ Example::
 Documentation
 =============
 
-Thorough documentation is required for every class, method and property.
+Torough documentation is required for every class, method and property.
 It is to be written using the PHPDoc_ format.
 
 .. _PHPDoc: http://manual.phpdoc.org/HTMLSmartyConverter/HandS/phpDocumentor/tutorial_phpDocumentor.pkg.html
@@ -551,7 +584,7 @@ They only allow letters, digits, _ and -.
 
 Both tags can be page-level or class-level (RFC: link to the PHPDoc documentation page about these). A page level tag
 is located on top of the file. A class level tag is located right above the class definition. A file can contain both:
-if located at page-level, the tag applies to all the items in the file. If applied at class-level, it applies to the class it is present for.
+if located at page-level, the tag applies to all the items in the file. If applied at class-leve, it applies to the class it is present for.
 
 The subpackages list is a non exhaustive list, and suggestions for more are welcome.
 
@@ -595,7 +628,8 @@ Basically the allowed types are:
 - ``array``
 - ``object`` (use class name)
 - ``resource``
-- ``mixed`` (avoid making functions that use mixed parameters/return types)
+- ``mixed`` (SHOULD be avoided. If needed, use multiple return types as documented below)
+- ``type1|type2|type3``
 
 If the type is ``array``, we must describe the requirements to the contents of the array.
 This is done by specifying the type for normal arrays or the expected key's and
@@ -609,8 +643,7 @@ Example of a hash array::
 
   array(string=>valueType)
 
-Default values are auto documented, never document the default unless it is not obvious
-what it does.
+Default values are auto documented, never document the default unless it is not obvious what it does.
 
 Classes
 -------
@@ -744,18 +777,15 @@ Example 2 (Same as above but with optional extra parameter and array arguments):
    * @return int
    */
 
-Note how the additional optional parameter is documented since it is not mentioned in the
-normal description. Of course in this case you could choose to mention it there instead.
+Note how the additional optional parameter is documented since it is not mentioned in the normal description. Of course in this case you could choose to mention it there instead.
 
 Function parameter and return types
 -----------------------------------
 
-All parameters must be documented with at least their type, parameter name and short
-description. All returns should be documented with at least their type. If it is not
-obvious what the return value/parameter does with the short description, it should be
-described in the long description of the method, a description must be written. Do not add
-long descriptions of obvious parameters/return types if they are explained in the
-description text. This is to avoid cluttering the documentation with obvious stuff.
+All parameters must be documented with at least their type and parameter name. A description is required unless the function/method description says what the parameter does or the parameter is *really* self explanatory. Do not assume something is self explanatory just because you know what it does at writing time.
+
+All returns should be documented with at least their type. If it is not obvious what the return value/parameter does with the short description, it should be
+described in the long description of the method, a description must be written. Do not add long descriptions of obvious parameters/return types if they are explained in the description text. This is to avoid cluttering the documentation with obvious stuff.
 
 Long parameter descriptions must be formatted this way::
 
@@ -798,7 +828,7 @@ RFC: not determined yet. Would be interesting for the API, but needs rules.
 
 Mandatory in any pagelevel doc block.
 
-Unless another copyright is explicitly required (it is the case for some extensions,
+Unless another copyright is explicitely required (it is the case for some extensions,
 the value must always be as follows::
 
   * @copyright Copyright (C) 1999-2011 eZ Systems AS. All rights reserved.
@@ -816,7 +846,7 @@ Must be used when an items is deprecated. Apply at the largest possible level:
 The contents of the tag must give further indications of when an item was deprecated.
 The following format is to be used so that deprecations can easily be searched::
 
-  @deprecated deprecated since eZ Publish 4.5
+  @deprecated Deprecated since eZ Publish 4.5
 
 @license
 ''''''''
@@ -839,7 +869,7 @@ RFC: change to //EZP_VERSION// for consistency
 Implementation guidelines
 =========================
 
-While this chapter is by no means a strict perimeter of what can and can't be used, a consistent implementation requires
+While this chapter is by no means a strict perimeter of what can and can't be used, a consitent implementation requires
 that the same problems are solved with the same solutions.
 
 Exceptions
@@ -999,8 +1029,7 @@ complexity::
       return $set[2];
   }
 
-**Important note**: ``isset()`` will return true if a key isset but contains the
-value ``null``::
+**Importante note**: ``isset()`` will return true if a key isset but contains the value ``null``::
 
   $set = array( 1 => null, 2 => null );
   var_dump( isset( $set[1] );
@@ -1053,7 +1082,7 @@ array operator::
       ["d"]=> int(5)
   }
 
-Value from the left operand will take precedence and won't be overridden. A good example of union is to apply default
+Value from the left operand will take precedence and won't be overriden. A good example of union is to apply default
 values to an associative array of parameters::
 
   $params = array( "host" => "myhost", "pass" => "mypass" );
@@ -1081,6 +1110,8 @@ This is not efficient::
       array( "a" => 1, "b" => 2, "c" => 3 )
   );
 
+output::
+
   array(4) {
       ["a"]=> int(1)
       ["d"]=> int(5)
@@ -1091,6 +1122,8 @@ This is not efficient::
 This has the same effect, but is several times faster, and ordering is more logical::
 
   var_dump( array( "a" => 1, "b" => 2, "c" => 3) + array( "a" => 2, "d" => 5 ) );
+
+output::
 
   array(4) {
       ["a"]=> int(1)
@@ -1249,11 +1282,9 @@ Handling of PHP errors with exceptions can help catching these errors if require
 Avoid commented code
 --------------------
 
-We have version control system to discover what has been removed, don't keep code by
-commenting it.
+We have version control system to discover what has been removed, don't keep code by commenting it.
 
-Blocks of commented code are confusing to those greping the code for class and
-function usage.
+Blocks of commented code are confusing to those greping the code for class and function usage.
 
 Avoid references
 ----------------
@@ -1328,7 +1359,7 @@ Without temporary variables::
 
 The second example clearly indicates we are creating variable ``$resCount``.
 
-In the first one, it's not obvious which variables comes out from the block. Extra searches on
+In the first pne, it's not obvious which variables comes out from the block. Extra searches on
 variables' name would be required to figure out the exact scope of each of them and
 in the case of $resCount not being needed anymore, removing it and its temporary
 variables would be a tedious task. Furthermore, even if PHP is using a copy-on-write
@@ -1339,7 +1370,7 @@ In order to increase readability, some temporary variables may be used in that w
   $version = (int) $version;
   $langString = $db->escapeString( $lang );
   $languageId = $this->attribute( 'initial_language_id' );
-
+  
   $resCount = count(
       $db->arrayQuery(
           "SELECT name, content_translation
@@ -1355,11 +1386,77 @@ In order to increase readability, some temporary variables may be used in that w
 The most important part is to avoid as much as possible to create very large temporary variables. If they are required,
 they should be unset as soon as possible.
 
+Use ``return`` with care
+------------------------
+
+Usage of return can be debated over and over again. There are mainly 
+two religions about this construct: return ASAP and one true return.
+
+Since One true return is an archaic model, and it makes it harder to debug code, and degrades performance, return ASAP must be used::
+
+  if ( $condition )
+  {
+    return false;
+  }
+  if ( $otherCondition )
+  {
+    return true
+  }
+  foreach( $array as $item )
+  {
+    if ( condition( $item ) )
+    {
+      return ‘somestring’;
+    }
+    $return[] = $item;
+  }
+  
+  return $return;
+
+
+Also remember that exceptions can and should be used instead of 
+return and will usually give much better feedback regarding what is
+going on... the early return might in many cases very well be 
+replaced with exceptions!
+
 Limit dependencies
 ------------------
 
 Dependencies make it harder to test and debug code. Pass objects as parameters or options to other objects and make
-them interact this way. The ezComponents with their TieIn approach are a very good example of loose coupling.
+them interact this way. The eZ Components with their TieIn approach are a very good example of loose coupling.
+
+Do not use a class name while inside it
+---------------------------------------
+
+This is a big problem if you rename your class at some point, as you
+will have to update very occurence of the class name. It also doesn’t
+bring much.
+
+Examples::
+
+  class ezpFoo
+  {
+      public function bar()
+      {
+          // bad
+          ezpFoo::myStaticFunction();
+
+          // good
+          self::myStaticFunction();
+
+          // bad
+          return new ezpFoo();
+
+          // good
+          return new self;
+  
+          // bad
+          eZDebug::writeDebug( “My message”, “ezpFoo::bar” );
+
+          // good
+          eZDebug::writeDebug( “My message”, __METHOD__ );
+      }
+  }
 
 Always have xdebug enabled while developing
 -------------------------------------------
@@ -1537,7 +1634,7 @@ Singletons
 Note: it is being discussed whether we should or not use singleton and not dependency injection, as singleton makes
 testing *much* harder.
 
-However, the following code should be used when implementing the singleton pattern::
+However, the following ccode should be used when implemeting the singleton pattern::
 
     /**
      * @param ezpExampleSingleton Instance
@@ -1558,7 +1655,7 @@ However, the following code should be used when implementing the singleton patte
      */
     public static function getInstance()
     {
-        if ( is_null( self::$instance ) )
+        if ( self::$instance === null )
         {
             self::$instance = new ezpExampleSingleton();
         }
