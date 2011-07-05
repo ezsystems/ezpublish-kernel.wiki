@@ -18,7 +18,7 @@ They are based on the eZ Components coding standards (http://ezcomponents.org/co
 on the work realized by Patrick Allaert.
 
 Note that they are mostly based on the current eZ Publish version 
-(4.4/4.5 as of writing), and therefore don’t reflect everything we
+(4.4/4.5 as of writing), and therefore don't reflect everything we
 will use in the close or remote future. They will evolve as our
 methodologies are updated, for instance when we introduce namespaces.
 
@@ -165,7 +165,7 @@ Encoding
 
 All text files must be encoded as UTF-8 (without byte-order-mark).
 
-Note about BOM: Byte Order Mark is a specific unicode character used to signify the end of the file without specific metadata or explicit marker (like XML). As UTF-8 is by design ASCII back compatible and the BOM isn’t, it isn’t recommended with this character set. More details on http://en.wikipedia.org/wiki/Byte_order_mark.
+Note about BOM: Byte Order Mark is a specific unicode character used to signify the end of the file without specific metadata or explicit marker (like XML). As UTF-8 is by design ASCII back compatible and the BOM isn't, it isn't recommended with this character set. More details on http://en.wikipedia.org/wiki/Byte_order_mark.
 
 Headers
 -------
@@ -215,7 +215,7 @@ This is a general example of what eZ code must be formatted like::
    * formatted and documented.
    *
    * <code>
-   * $codeFormatting = new ezpFormattingExample( true, ‘foobar’ );
+   * $codeFormatting = new ezpFormattingExample( true, 'foobar' );
    * // more code here
    * </code>
    *
@@ -433,7 +433,7 @@ this way::
 Conclusion
 ''''''''''
 
-Double quotes are overall preferred, even though single ones may be used. In any case, don’t spend time changing quotes in existing code, as it won’t make a huge performance difference.
+Double quotes are overall preferred, even though single ones may be used. In any case, don't spend time changing quotes in existing code, as it won't make a huge performance difference.
 
 Booleans and null
 -----------------
@@ -1406,7 +1406,7 @@ Since One true return is an archaic model, and it makes it harder to debug code,
   {
     if ( condition( $item ) )
     {
-      return ‘somestring’;
+      return 'somestring';
     }
     $return[] = $item;
   }
