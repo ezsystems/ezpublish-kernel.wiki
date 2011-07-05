@@ -1429,7 +1429,7 @@ Do not use a class name while inside it
 ---------------------------------------
 
 This is a big problem if you rename your class at some point, as you
-will have to update very occurence of the class name. It also doesn’t
+will have to update every occurence of the class name. It also doesn’t
 bring much.
 
 Examples::
