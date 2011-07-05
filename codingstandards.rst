@@ -187,7 +187,7 @@ system with the matching, up-to-date strings.
 
 Note that @license and @copyright are updated/sanitized during build:
 
-- @license (.*) is replaced with “@license <correct license string>”
+- @license (.*) is replaced with "@license <correct license string>"
 - @copyright Copyright (C) 1999-2011 is changed so that the second year is always up-to-date.
 
 See the Documentation chapter for details about ``@package`` and ``@subpackage``.
@@ -1425,16 +1425,27 @@ Limit dependencies
 Dependencies make it harder to test and debug code. Pass objects as parameters or options to other objects and make
 them interact this way. The eZ Components with their TieIn approach are a very good example of loose coupling.
 
-Do not use a class name while inside it
----------------------------------------
+Prefer magic constants and keywords
+-----------------------------------
 
-This is a big problem if you rename your class at some point, as you
-will have to update every occurence of the class name. It also doesn’t
-bring much.
+Those are:
+
+* ``__LINE__``,
+* ``__FILE__``,
+* ``__DIR__`` (Added in PHP 5.3.0.),
+* ``__FUNCTION__``,
+* ``__CLASS__``,
+* ``__METHOD__``,
+* ``__NAMESPACE__`` (Added in PHP 5.3.0.),
+* ``self``,
+* ``parent``.
+
+This is a big problem if you rename things like classes, functions, methods,... at some point, as you
+will have to update every occurrence. It also doesn't bring much.
 
 Examples::
 
-  class ezpFoo
+  class ezpFoo extends ezpBar
   {
       public function bar()
       {
@@ -1449,12 +1460,24 @@ Examples::
 
           // good
           return new self;
-  
+
           // bad
-          eZDebug::writeDebug( “My message”, “ezpFoo::bar” );
+          return new ezpBar();
 
           // good
-          eZDebug::writeDebug( “My message”, __METHOD__ );
+          return new parent;
+  
+          // bad
+          eZDebug::writeDebug( "My message", "ezpFoo::bar" );
+
+          // good
+          eZDebug::writeDebug( "My message", __METHOD__ );
+
+          // bad
+          echo "Calling bar on line 42 from ezpFoo";
+
+          // good
+          echo "Calling " . __FUNCTION__ . " on line " . __LINE__ . " from " . __CLASS__;
       }
   }
 
