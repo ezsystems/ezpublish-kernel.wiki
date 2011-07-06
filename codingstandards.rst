@@ -17,7 +17,7 @@ every eZ Publish developer & contributor, internal as well as external.
 They are based on the eZ Components coding standards (http://ezcomponents.org/contributing/coding_standards) as well as
 on the work realized by Patrick Allaert.
 
-Note that they are mostly based on the current eZ Publish version 
+Note that they are mostly based on the current eZ Publish version
 (4.4/4.5 as of writing), and therefore don't reflect everything we
 will use in the close or remote future. They will evolve as our
 methodologies are updated, for instance when we introduce namespaces.
@@ -70,7 +70,7 @@ Other eZ Publish, business layer related files will go there.
 near future.
 
 The following structure should be used::
-    
+
     kernel/[private/]classes/<classNameInLowerCase>.php
 
 The following ``@package`` header must be used::
@@ -126,7 +126,7 @@ kernel/classes/clusterfilehandlers & kernel/private/classes/clusterfilehandlers
 This is where cluster file handlers are located.
 
 @package and @subpackage::
-    
+
     @package kernel
     @subpackage clustering
 
@@ -136,7 +136,7 @@ kernel/classes/notification/event
 Notification events handlers.
 
 @package and @subpackage::
-    
+
     @package kernel
     @subpackage notification
 
@@ -146,7 +146,7 @@ kernel/classes/collaborationhandlers
 Collaboration handlers.
 
 @package and @subpackage::
-    
+
     @package kernel
     @subpackage collaboration
 
@@ -156,7 +156,7 @@ kernel/classes/vathandlers
 VAT handlers (used by the ezprice datatype and the webshop).
 
 @package and @subpackage::
-    
+
     @package kernel
     @subpackage vat
 
@@ -221,7 +221,7 @@ This is a general example of what eZ code must be formatted like::
    *
    * @property string $x A dynamic read/write property
    * @property-read bool $isPropertlyFormatted
-   *                A dynamic read only property with a longer 
+   *                A dynamic read only property with a longer
    *                documentation message
    * @property-write string $foo A dynamic write property
    * @package Examples
@@ -388,7 +388,7 @@ By default, you SHOULD use double quoted strings::
 Single quotes to avoid escaping
 '''''''''''''''''''''''''''''''
 
-If your string contains double quotes, you MAY use single quoted 
+If your string contains double quotes, you MAY use single quoted
 strings to avoid escaping and thus maintain maximum readability::
 
   'Identifiers like "foo", "bar" and "baz" are often used by developers!';
@@ -1040,8 +1040,8 @@ If the array can contain the value ``null``, use ``array_key_exists()`` instead,
 if the value is ``null``. Avoid setting array values to ``null`` if there is no explicit reason to do so.
 
 
-Using count() to see if array is empty or not instead of  using empty()
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+Using count() to see if array is empty or not instead of using empty()
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 ``count()`` should be used to actually *count* items in a list.
 
@@ -1370,7 +1370,7 @@ In order to increase readability, some temporary variables may be used in that w
   $version = (int) $version;
   $langString = $db->escapeString( $lang );
   $languageId = $this->attribute( 'initial_language_id' );
-  
+
   $resCount = count(
       $db->arrayQuery(
           "SELECT name, content_translation
@@ -1389,7 +1389,7 @@ they should be unset as soon as possible.
 Use ``return`` with care
 ------------------------
 
-Usage of return can be debated over and over again. There are mainly 
+Usage of return can be debated over and over again. There are mainly
 two religions about this construct: return ASAP and one true return.
 
 Since One true return is an archaic model, and it makes it harder to debug code, and degrades performance, return ASAP must be used::
@@ -1410,13 +1410,13 @@ Since One true return is an archaic model, and it makes it harder to debug code,
     }
     $return[] = $item;
   }
-  
+
   return $return;
 
 
-Also remember that exceptions can and should be used instead of 
+Also remember that exceptions can and should be used instead of
 return and will usually give much better feedback regarding what is
-going on... the early return might in many cases very well be 
+going on... the early return might in many cases very well be
 replaced with exceptions!
 
 Limit dependencies
@@ -1466,7 +1466,7 @@ Examples::
 
           // good
           return new parent;
-  
+
           // bad
           eZDebug::writeDebug( "My message", "ezpFoo::bar" );
 
