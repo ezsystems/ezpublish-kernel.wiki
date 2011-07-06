@@ -403,12 +403,12 @@ Rather than concatenating multiple strings, you SHOULD use the `heredoc
 
   if ( $foo )
   {
-    echo <<<'EOT'
+      echo <<<'EOT'
   Multiline string which will
   not expand $variable as well as convert
   escaped characters like \t, \n, \r,...
   EOT;
-    }
+  }
 
 Remember that variables are expanded in heredoc code just like in double quote
 strings. Both single and double quotes can be used without any escaping.
