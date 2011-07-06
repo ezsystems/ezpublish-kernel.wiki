@@ -231,7 +231,7 @@ This is a general example of what eZ code must be formatted like::
   {
       /**
        * Constructs an ezpFormattingExample that is used in the documentation
-
+       *
        * @param bool $parameterOne a boolean parameter
        * @param string $parameterTwo
        *        A string parameter that has a long documentation string
