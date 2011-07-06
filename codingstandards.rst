@@ -374,7 +374,7 @@ Strings
 
 PHP overall provides three types of strings format: double quoted, single quoted, heredoc and nowdoc syntax.
 More informations about all three can be found in the `official strings documentation 
-http://php.net/language.types.string>`_.
+<http://php.net/language.types.string>`_.
 
 Default: double quotes
 ''''''''''''''''''''''
