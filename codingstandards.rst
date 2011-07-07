@@ -17,12 +17,113 @@ every eZ Publish developer & contributor, internal as well as external.
 They are based on the eZ Components coding standards (http://ezcomponents.org/contributing/coding_standards) as well as
 on the work realized by Patrick Allaert.
 
-Note that they are mostly based on the current eZ Publish version
-(4.4/4.5 as of writing), and therefore don't reflect everything we
-will use in the close or remote future. They will evolve as our
-methodologies are updated, for instance when we introduce namespaces.
+Note that they are based on the current eZ Publish version (4.4/4.5 as of writing)
+as well as on the decisions taken for the next generations of the software.
+In the later case, it will be indicated when it applies.
+They don't reflect **everything** we will use in the close or remote future as our
+methodologies continue to evolve.
 
 .. contents:: Table of Contents
+
+Namespaces
+==========
+
+Namespaces will be used starting with Annapurna for the new API and their usage will increase globally with the
+development of Etna.
+
+Their usage require PHP version >= 5.3 which is the minimal requirement for Etna and for the usage of the new API in
+Annapurna.
+
+Naming
+------
+
+Every namespaces used by eZ Publish start with the ezp\ prefix and MUST use UpperCamelCase, example::
+
+  namespace ezp\Content;
+  namespace ezp\Network\FileSharing;
+
+Usage
+-----
+
+Multiple namespaces in a single file is not allowed nor is the bracketed syntax::
+
+  // bad
+  namespace ezp\Content
+  {
+      class Foo
+      {
+          // ...
+      }
+  }
+
+  // good
+  namespace ezp\Content;
+
+  class Foo
+  {
+      // ...
+  }
+
+Class name defined in a namespace MUST NOT begin with the last part of it::
+
+  // bad
+  namespace ezp\Content;
+
+  class ContentLocation
+  {
+      // ...
+  }
+
+  // good
+  namespace ezp\Content;
+
+  class Location
+  {
+      // ...
+  }
+
+Prefer importing classes over namespaces unless many classes from a namespace are used::
+
+  // bad
+  use ezp\Persistence;
+
+  new Persistence\Content;
+
+  // good
+  use ezp\Persistence\Content;
+
+  new Content;
+
+  // bad
+  use ezp\Persistence\Content,
+      ezp\Persistence\Content\Field,
+      ezp\Persistence\Content\Version,
+      ezp\Persistence\Content\Location;
+
+  new Content;
+  new Field;
+  new Version;
+  new Location;
+
+  // good
+  use ezp\Persistence\Content;
+
+  new Content;
+  new Content\Field;
+  new Content\Version;
+  new Content\Location;
+
+Aliasing MAY be used for clarity::
+
+  use ezp\Persistence\Content,
+      ezp\Persistence\Content\Field as ContentField,
+      ezp\Persistence\Content\Version as ContentVersion,
+      ezp\Persistence\Content\Location as ContentLocation;
+
+  new Content;
+  new ContentField;
+  new ContentVersion;
+  new ContentLocation;
 
 Files
 =====
@@ -30,9 +131,10 @@ Files
 Naming
 ------
 
-Files MUST be named in lower-case, and MUST NOT use any separators (dashes, spaces,
-underscores).
-PHP files MUST use the ``.php`` extension
+Files MUST be named in lower-case, and MUST NOT use any separators (dashes, spaces, underscores).
+Starting with namespace usage, files containing a class MUST be named with the same case used for the class.
+
+PHP files MUST use the ``.php`` extension.
 Template files MUST use the ``.tpl`` extension.
 
 Indenting
@@ -43,8 +145,62 @@ Indenting MUST use 4 spaces. Real tab characters MUST NOT be used.
 Directory structure
 -------------------
 
+Next generations
+''''''''''''''''
+
+For next generations versions of eZ Publish, file structure is inspired by the PSR-0_ convention
+
+A few things differ nevertheless:
+
+* Using the "_" in class name being prohibited, it is not converted to a directory separator.
+* The root namespace is "ezp" which does not start with a capital letter.
+
+Since PSR-0_ is used, the following examples illustrate the mapping between a class and its location on the file system:
+
+Content of ezp/Utils/Logger.php::
+
+  namespace ezp\Utils;
+
+  class Logger
+  {
+      // ...
+  }
+
+Content of ezp/Utils/Logger/Backend.php::
+
+  namespace ezp\Utils\Logger;
+
+  interface Backend
+  {
+      // ...
+  }
+
+Content of ezp/Utils/Logger/Backend/Database.php::
+
+  namespace ezp\Utils\Logger\Backend;
+  use ezp\Utils\Logger\Backend;
+
+  class Database extends Backend
+  {
+      // ...
+  }
+
+Content of ezp/Utils/Logger/Backend/Exception.php::
+
+  namespace ezp\Utils\Logger\Backend;
+
+  class Exception extends \Exception
+  {
+      // ...
+  }
+
+.. _PSR-0: http://groups.google.com/group/php-standards/web/psr-0-final-proposal
+
+Current situation
+'''''''''''''''''
+
 lib
-'''
+"""
 
 To be used for library items. Library items don't use the database or filesystem. They can implement tools that provide
 a way to access a storage system (database or filesystem), but aren't related to specific content.
@@ -61,7 +217,7 @@ The following ``@package`` and ``@subpackage`` headers must be used::
   * @subpackage libraryName
 
 kernel/classes, kernel/private/classes
-''''''''''''''''''''''''''''''''''''''
+""""""""""""""""""""""""""""""""""""""
 
 The root level of this folder contains general kernel classes. Most of them will be eZPersistentObject implementations.
 Other eZ Publish, business layer related files will go there.
@@ -79,7 +235,7 @@ The following ``@package`` header must be used::
 
 
 kernel/classes/datatypes
-''''''''''''''''''''''''
+""""""""""""""""""""""""
 
 This is where the default system datatypes are to be placed.
 
@@ -96,7 +252,7 @@ The following ``@package`` and ``@subpackage`` headers must be used::
     @subpackage datatypes
 
 kernel/classes/workflowtypes
-''''''''''''''''''''''''''''
+""""""""""""""""""""""""""""
 
 This is where the default system workflow events are to be placed.
 
@@ -106,7 +262,7 @@ The following structure must be used::
 
 
 kernel/*
-''''''''
+""""""""
 
 This is the structure for eZ Publish modules. The following structure has to be used::
 
@@ -121,7 +277,7 @@ The following ``@package`` and ``@subpackage`` headers must be used::
     @subpackage <moduleName>
 
 kernel/classes/clusterfilehandlers & kernel/private/classes/clusterfilehandlers
-'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 This is where cluster file handlers are located.
 
@@ -131,7 +287,7 @@ This is where cluster file handlers are located.
     @subpackage clustering
 
 kernel/classes/notification/event
-'''''''''''''''''''''''''''''''''
+"""""""""""""""""""""""""""""""""
 
 Notification events handlers.
 
@@ -141,7 +297,7 @@ Notification events handlers.
     @subpackage notification
 
 kernel/classes/collaborationhandlers
-''''''''''''''''''''''''''''''''''''
+""""""""""""""""""""""""""""""""""""
 
 Collaboration handlers.
 
@@ -151,7 +307,7 @@ Collaboration handlers.
     @subpackage collaboration
 
 kernel/classes/vathandlers
-''''''''''''''''''''''''''
+""""""""""""""""""""""""""
 
 VAT handlers (used by the ezprice datatype and the webshop).
 
