@@ -11,7 +11,7 @@ eZ coding standards & guidelines
 :Date: 2011-05-05
 :Copyright: RFC: TBD (Creative Commons ?)
 
-These coding standards are the foundations to the eZ consistent, readable code. They must be read, known and followed by
+These coding standards are the foundations to the eZ consistent, readable code. They MUST be read, known and followed by
 every eZ Publish developer & contributor, internal as well as external.
 
 They are based on the eZ Components coding standards (http://ezcomponents.org/contributing/coding_standards) as well as
@@ -45,9 +45,9 @@ Every namespaces used by eZ Publish start with the ezp\ prefix and MUST use Uppe
 Usage
 -----
 
-Multiple namespaces in a single file is not allowed nor is the bracketed syntax::
+Multiple namespaces in a single file and the *bracketed syntax* MUST NOT be used::
 
-  // bad
+  // bad (bracketed syntax)
   namespace ezp\Content
   {
       class Foo
@@ -56,7 +56,7 @@ Multiple namespaces in a single file is not allowed nor is the bracketed syntax:
       }
   }
 
-  // good
+  // good (semi colon syntax)
   namespace ezp\Content;
 
   class Foo
@@ -205,13 +205,13 @@ lib
 To be used for library items. Library items don't use the database or filesystem. They can implement tools that provide
 a way to access a storage system (database or filesystem), but aren't related to specific content.
 
-The following structure should be used::
+The following structure SHOULD be used::
 
     lib/<libraryName>/classes/<libraryFile>.php
 
-All new library files must be unit tested.
+All new library files MUST be unit tested.
 
-The following ``@package`` and ``@subpackage`` headers must be used::
+The following ``@package`` and ``@subpackage`` headers MUST be used::
 
   * @package lib
   * @subpackage libraryName
@@ -222,14 +222,14 @@ kernel/classes, kernel/private/classes
 The root level of this folder contains general kernel classes. Most of them will be eZPersistentObject implementations.
 Other eZ Publish, business layer related files will go there.
 
-``kernel/private/classes`` should be used for items that aren't API stable yet, and may therefore suffer API changes in the
+``kernel/private/classes`` SHOULD be used for items that aren't API stable yet, and may therefore suffer API changes in the
 near future.
 
-The following structure should be used::
+The following structure SHOULD be used::
 
     kernel/[private/]classes/<classNameInLowerCase>.php
 
-The following ``@package`` header must be used::
+The following ``@package`` header MUST be used::
 
   * @package kernel
 
@@ -239,14 +239,14 @@ kernel/classes/datatypes
 
 This is where the default system datatypes are to be placed.
 
-The following structure must be used::
+The following structure MUST be used::
 
     kernel/classes/datatypes/<datatypename>/<datatypename>type.php
 
-Other classes & files used by the datatype should be placed in the same folder. This for example applies to persistent
-object classes used by the datatype. Common libraries that could be re-used should be placed in ``lib/``.
+Other classes & files used by the datatype SHOULD be placed in the same folder. This for example applies to persistent
+object classes used by the datatype. Common libraries that could be re-used SHOULD be placed in ``lib/``.
 
-The following ``@package`` and ``@subpackage`` headers must be used::
+The following ``@package`` and ``@subpackage`` headers MUST be used::
 
     @package kernel
     @subpackage datatypes
@@ -256,7 +256,7 @@ kernel/classes/workflowtypes
 
 This is where the default system workflow events are to be placed.
 
-The following structure must be used::
+The following structure MUST be used::
 
     kernel/classes/workflowtypes/event/<eventName>/<eventName>type.php
 
@@ -271,7 +271,7 @@ This is the structure for eZ Publish modules. The following structure has to be 
     kernel/<moduleName>/ez<moduleName>operationcollection.php // module operations, if applicable
     kernel/<moduleName>/ez<moduleName>functioncollection.php // fetch functions implementations
 
-The following ``@package`` and ``@subpackage`` headers must be used::
+The following ``@package`` and ``@subpackage`` headers MUST be used::
 
     @package kernel
     @subpackage <moduleName>
@@ -319,14 +319,14 @@ VAT handlers (used by the ezprice datatype and the webshop).
 Encoding
 --------
 
-All text files must be encoded as UTF-8 (without byte-order-mark).
+All text files MUST be encoded as UTF-8 (without byte-order-mark).
 
 Note about BOM: Byte Order Mark is a specific unicode character used to signify the end of the file without specific metadata or explicit marker (like XML). As UTF-8 is by design ASCII back compatible and the BOM isn't, it isn't recommended with this character set. More details on http://en.wikipedia.org/wiki/Byte_order_mark.
 
 Headers
 -------
 
-All files must start with the following header::
+All files MUST start with the following header::
 
   /**
    * File containing the eZAutoloadGenerator class.
@@ -351,7 +351,7 @@ See the Documentation chapter for details about ``@package`` and ``@subpackage``
 Code structure
 ==============
 
-This is a general example of what eZ code must be formatted like::
+This is a general example of what eZ code MUST be formatted like::
 
   <?php
   /**
@@ -506,7 +506,7 @@ Empty lines
 -----------
 
 One empty line SHOULD BE used to distinguish logical code entities. Variable names
-which is grouped should be indented to the same level.
+which is grouped SHOULD be indented to the same level.
 
 RFC: There were some opposition (same motivation as for function arguments) to indent variables at the same level since it requires realigning when adding variables with a greater length. => bigger diffs => more conflicts => support more difficult.
 
@@ -519,7 +519,7 @@ Example (using temporary variables (cfr. below) here for the sake of the example
 
   $mysqli = new MySQLi( $hostname, $user, $password, 'db_name', $port );
 
-Empty lines should not only appear empty, but they MUST also be empty. All space
+Empty lines SHOULD NOT only appear empty, but they MUST also be empty. All space
 characters MUST BE removed. Unnecessary trailing white-spaces MUST also be removed.
 
 Extra parenthesis MAY be used when a logical expression may not make sense at first
@@ -574,7 +574,7 @@ Variables in strings
 
 Variables in strings are encouraged and SHOULD be used as they are more readable than
 concatenated items. Curly brackets SHOULD be used around these variables to increase readability, especially around
-complex variables such as object properties. Remember that constants, class constants and methods can not be used
+complex variables such as object properties. Remember that constants, class constants and methods MUST NOT be used
 this way::
 
   // bad
@@ -589,7 +589,7 @@ this way::
 Conclusion
 ''''''''''
 
-Double quotes are overall preferred, even though single ones may be used. In any case, don't spend time changing quotes in existing code, as it won't make a huge performance difference.
+Double quotes are overall preferred, even though single ones MAY be used. In any case, don't spend time changing quotes in existing code, as it won't make a huge performance difference.
 
 Booleans and null
 -----------------
@@ -732,7 +732,7 @@ It is to be written using the PHPDoc_ format.
 Headers
 -------
 
-As explained in the Files chapter, every php file must start with a standard header that has a @package tag, and
+As explained in the Files chapter, every php file MUST start with a standard header that has a @package tag, and
 possibly a @subpackage tag. These tags are used to group items belonging together in the automatically generated
 APIDocumentation_.
 
@@ -773,7 +773,7 @@ Currently accepted @subpackage values:
 Types
 -----
 
-Type names should be written as described on this page: http://php.net/language.types. They are valid whenever a type is
+Type names SHOULD be written as described on this page: http://php.net/language.types. They are valid whenever a type is
 require (``@param``, ``@var``, ``@return``, ``@property``, ``@property-read``, ``@property-write``)
 
 Basically the allowed types are:
@@ -787,7 +787,7 @@ Basically the allowed types are:
 - ``mixed`` (SHOULD be avoided. If needed, use multiple return types as documented below)
 - ``type1|type2|type3``
 
-If the type is ``array``, we must describe the requirements to the contents of the array.
+If the type is ``array``, we MUST describe the requirements to the contents of the array.
 This is done by specifying the type for normal arrays or the expected key's and
 corresponding value type if it is a hash array.
 
@@ -877,7 +877,7 @@ The following fields are required:
 - A brief (one line) description of what the class does. We use the following wording
   conventions (snatched from the excellent Qt documentation)
 
-  - First word of description should always be a verb.
+  - First word of description SHOULD always be a verb.
   - "Constructs a/the" for all constructors
   - "Returns ...." for all functions returning something except if the returned
     value is not significant for the duty of the method.
@@ -892,7 +892,7 @@ The following fields are required:
 The following fields are optional:
 
 - A longer description of what the function does. If natural, mention the various
-  parameters. If used the description field must follow the brief description.
+  parameters. If used the description field MUST follow the brief description.
 - ``@see``, if there are other related methods/functions.
 
 Example 1 (With object parameters)::
@@ -938,12 +938,12 @@ Note how the additional optional parameter is documented since it is not mention
 Function parameter and return types
 -----------------------------------
 
-All parameters must be documented with at least their type and parameter name. A description is required unless the function/method description says what the parameter does or the parameter is *really* self explanatory. Do not assume something is self explanatory just because you know what it does at writing time.
+All parameters MUST be documented with at least their type and parameter name. A description is required unless the function/method description says what the parameter does or the parameter is *really* self explanatory. Do not assume something is self explanatory just because you know what it does at writing time.
 
-All returns should be documented with at least their type. If it is not obvious what the return value/parameter does with the short description, it should be
-described in the long description of the method, a description must be written. Do not add long descriptions of obvious parameters/return types if they are explained in the description text. This is to avoid cluttering the documentation with obvious stuff.
+All returns SHOULD be documented with at least their type. If it is not obvious what the return value/parameter does with the short description, it SHOULD be
+described in the long description of the method, a description MUST be written. Do not add long descriptions of obvious parameters/return types if they are explained in the description text. This is to avoid cluttering the documentation with obvious stuff.
 
-Long parameter descriptions must be formatted this way::
+Long parameter descriptions MUST be formatted this way::
 
   /**
    * @param array(int) $somewhatLongerName
@@ -954,7 +954,7 @@ Long parameter descriptions must be formatted this way::
 Class variables
 ---------------
 
-Class member variable should be documented like this, based on the types described above::
+Class member variable SHOULD be documented like this, based on the types described above::
 
   /**
    * Holds the properties of this class.
@@ -985,7 +985,7 @@ RFC: not determined yet. Would be interesting for the API, but needs rules.
 Mandatory in any pagelevel doc block.
 
 Unless another copyright is explicitly required (it is the case for some extensions,
-the value must always be as follows::
+the value MUST always be as follows::
 
   * @copyright Copyright (C) 1999-2011 eZ Systems AS. All rights reserved.
 
@@ -999,7 +999,7 @@ Must be used when an items is deprecated. Apply at the largest possible level:
 - class level if a class is deprecated, but not the whole page (unlikely)
 - page level if the whole page is deprecated (more likely than class level)
 
-The contents of the tag must give further indications of when an item was deprecated.
+The contents of the tag MUST give further indications of when an item was deprecated.
 The following format is to be used so that deprecations can easily be searched::
 
   @deprecated Deprecated since eZ Publish 4.5
@@ -1032,7 +1032,7 @@ Exceptions
 ----------
 
 One class per error type. Every exception descends from the ezpException
-(RFC: write it !) class. The ezpBaseException class must not be used in eZ Publish.
+(RFC: write it !) class. The ezpBaseException class MUST NOT be used in eZ Publish.
 
 Similar errors can be grouped in one abstract exception class::
 
@@ -1059,7 +1059,7 @@ RFC: what about splException ? Use ?
 Functions
 ---------
 
-Functions should be placed inside classes when possible in order to maximize the benefit of autoloading. This does
+Functions SHOULD be placed inside classes when possible in order to maximize the benefit of autoloading. This does
 *not* encourage class based programming. eZ publish is object oriented, not procedural.
 
 The syntax of functions are showed in the snipped below::
@@ -1078,7 +1078,7 @@ The syntax of functions are showed in the snipped below::
 No functions SHOULD offer more than seven arguments.
 
 When many arguments need to be passed to a function, you SHOULD split them over multiple lines. In this case, the first
-argument should appear on the next line with one additional level of indentation. Ending parentheses are aligned with
+argument SHOULD appear on the next line with one additional level of indentation. Ending parentheses are aligned with
 the start of the related keyword::
 
   $aResult = aClass::instance()
@@ -1199,7 +1199,7 @@ if the value is ``null``. Avoid setting array values to ``null`` if there is no 
 Using count() to see if array is empty or not instead of using empty()
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-``count()`` should be used to actually *count* items in a list.
+``count()`` SHOULD be used to actually *count* items in a list.
 
 This is bad::
 
@@ -1300,7 +1300,7 @@ and remove (pop) one with::
   $element = array_pop( $array );
 
 Note: Starting with PHP 5.3, `SplStack <http://php.net/SplStack>` is preferred
-(but can not be used in eZ Publish until we require 5.3)::
+(but MUST NOT be used in eZ Publish until we require 5.3)::
 
   $q = new SplStack();
 
@@ -1330,7 +1330,7 @@ And remove one with::
   $element = array_shift( $array );
 
 Starting with PHP 5.3, `SplQueue <http://php.net/SplQueue>` is preferred
-(but can not be used in eZ Publish until we require 5.3)::
+(but MUST NOT be used in eZ Publish until we require 5.3)::
 
   $q = new SplQueue();
 
@@ -1521,7 +1521,7 @@ in the case of $resCount not being needed anymore, removing it and its temporary
 variables would be a tedious task. Furthermore, even if PHP is using a copy-on-write
 mechanism, it helps keeping the memory usage low by avoiding GC work.
 
-In order to increase readability, some temporary variables may be used in that way::
+In order to increase readability, some temporary variables MAY be used in that way::
 
   $version = (int) $version;
   $langString = $db->escapeString( $lang );
@@ -1540,7 +1540,7 @@ In order to increase readability, some temporary variables may be used in that w
   unset ( $langString, $languageId );
 
 The most important part is to avoid as much as possible to create very large temporary variables. If they are required,
-they should be unset as soon as possible.
+they SHOULD be unset as soon as possible.
 
 Use ``return`` with care
 ------------------------
@@ -1548,7 +1548,7 @@ Use ``return`` with care
 Usage of return can be debated over and over again. There are mainly
 two religions about this construct: return ASAP and one true return.
 
-Since One true return is an archaic model, and it makes it harder to debug code, and degrades performance, return ASAP must be used::
+Since One true return is an archaic model, and it makes it harder to debug code, and degrades performance, return ASAP MUST be used::
 
   if ( $condition )
   {
@@ -1570,7 +1570,7 @@ Since One true return is an archaic model, and it makes it harder to debug code,
   return $return;
 
 
-Also remember that exceptions can and should be used instead of
+Also remember that exceptions can and SHOULD be used instead of
 return and will usually give much better feedback regarding what is
 going on... the early return might in many cases very well be
 replaced with exceptions!
@@ -1647,8 +1647,8 @@ Interactive debugging through it plus DBGp can also be a huge time saver and qua
 Recommended naming scheme
 =========================
 
-To ensure consistency throughout all components the following naming conventions should be used. If the names don't make
-much sense in a given context other names should be found. These recommendations can also be used as prefix/suffix, e.g.
+To ensure consistency throughout all components the following naming conventions SHOULD be used. If the names don't make
+much sense in a given context other names SHOULD be found. These recommendations can also be used as prefix/suffix, e.g.
 ``$srcX``, ``$srcY``.
 
 - For file or directory paths use ``path``.
@@ -1660,7 +1660,7 @@ much sense in a given context other names should be found. These recommendations
   10 bytes to a file.
 - Use ``fetch``, ``store`` for remote operations, for instance fetching data from a web
   server or database.
-- When adding elements the following naming should be used:
+- When adding elements the following naming SHOULD be used:
 
   - ``add`` when adding elements without a specific order;
   - ``insert`` when adding elements in a specific order, for instance at a given index or position;
@@ -1671,7 +1671,7 @@ much sense in a given context other names should be found. These recommendations
   code, SQL etc.
 - Use ``reset`` for resetting elements in the object.
 - Use ``getInstance`` to get an instance in f.e. a singleton pattern.
-- When removing elements the following naming should be used:
+- When removing elements the following naming SHOULD be used:
 
   * Use ``remove`` when elements are no longer referenced but not actually deleted.
     For instance removing a file path from a list while still leaving the file on
@@ -1685,7 +1685,7 @@ much sense in a given context other names should be found. These recommendations
   can use abbreviated forms, src and dest. ``copy( $src, $dest )``.
   The order of source and destination is always source first.
 - Some words are different in British English and American English. It is most common
-  to use the American spelling and so all words should follow this. Some typical
+  to use the American spelling and so all words SHOULD follow this. Some typical
   names are::
 
     initialize, finalize, color, grey
@@ -1702,7 +1702,7 @@ not verbs but nouns.
 
 RFC: what about eZ extensions prefix ? ezx ? What about autoloading then ?
 
-All classes in one package should start with the same prefix, unless a class bundles
+All classes in one package SHOULD start with the same prefix, unless a class bundles
 multiple "main" classes into one package. Examples::
 
   ezpContent
@@ -1749,9 +1749,9 @@ The same applies to abstract classes, and maybe structs.
 Method names
 ''''''''''''
 
-Methods are named using lowerCamelCase_ and should not use more than three words.
-Methods which change an internal property should be named ``setXXX()`` and in addition
-the retrieval method must be named ``getXXX()``. All methods must use a verb::
+Methods are named using lowerCamelCase_ and SHOULD NOT use more than three words.
+Methods which change an internal property SHOULD be named ``setXXX()`` and in addition
+the retrieval method MUST be named ``getXXX()``. All methods MUST use a verb::
 
   printReport(), validateData(), publish(), isValid()
 
@@ -1760,8 +1760,8 @@ the retrieval method must be named ``getXXX()``. All methods must use a verb::
 Property names
 ''''''''''''''
 
-Properties are named using lowerCamelCase_ and should not use more than two words.
-Properties must always use nouns and not verbs, except for booleans which start
+Properties are named using lowerCamelCase_ and SHOULD NOT use more than two words.
+Properties MUST always use nouns and not verbs, except for booleans which start
 with ``is``, ``has``, etc. and form a question::
 
   $name, $path, $author
@@ -1769,8 +1769,8 @@ with ``is``, ``has``, etc. and form a question::
 Parameter names
 '''''''''''''''
 
-Parameters are named using lowerCamelCase_ and should not use more than two words.
-Parameters must always use nouns and not verbs, the exception are booleans which
+Parameters are named using lowerCamelCase_ and SHOULD NOT use more than two words.
+Parameters MUST always use nouns and not verbs, the exception are booleans which
 start with ``is``, ``has`` etc. and form a question::
 
   $name, $path, $isObject
@@ -1778,13 +1778,13 @@ start with ``is``, ``has`` etc. and form a question::
 Constant names
 ''''''''''''''
 
-Constant names should follow the UPPER_CASE_WORDS standard, where an underscore
+Constant names SHOULD follow the UPPER_CASE_WORDS standard, where an underscore
 separates words.
 
 Special functions
 -----------------
 
-There are a couple of special functions in PHP, which you should not use parenthesis
+There are a couple of special functions in PHP, which you SHOULD NOT use parenthesis
 with. These functions are:
 
 - ``include``, ``include_once``, ``require``, ``require_once``
@@ -1802,7 +1802,7 @@ Use them without parenthesis, like::
 
 Prefer *``echo``* over ``print``, and *``require_once``* over ``include, ``include_once`` and ``require``.
 
-Although none of the "inclusion" functions should be used at all in normal code due to autoloading.
+Although the "inclusion" functions SHOULD NOT be used at all in normal code due to autoloading.
 
 Common patterns
 ===============
