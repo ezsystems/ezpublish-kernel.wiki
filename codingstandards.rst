@@ -1709,23 +1709,26 @@ Specific elements
 Class names
 '''''''''''
 
-Classes are named using UpperCamelCase_ and are always prefixed with ezp which stands
-for eZ Publish. Do not use more than five words for your names and make sure they are
+Classes are named using UpperCamelCase_. In the case the class does not belong to a
+namespace it MUST be prefixed with ezp which stands for eZ Publish, otherwise it
+MUST belong the the ezp\ namespace.
+Do not use more than five words for your names and make sure they are
 not verbs but nouns.
 
 RFC: what about eZ extensions prefix ? ezx ? What about autoloading then ?
 
-All classes in one package SHOULD start with the same prefix, unless a class bundles
+All classes in one package SHOULD start with the same prefix/namespace, unless a class bundles
 multiple "main" classes into one package. Examples::
 
     ezpContent
     ezpContentCriteria
     ezpContentClassCriteria
-    ezcContentDepthCriteria
+    ezpContentDepthCriteria
 
 Class names have the form::
 
-    "ezc"([A-Z][a-z]+)+
+    "ezp"([A-Z][a-z]+)+ // no namespace
+    ([A-Z][a-z]+)+ // no namespace
 
 Other examples::
 
