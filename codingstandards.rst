@@ -1824,10 +1824,10 @@ Common patterns
 Singletons
 ----------
 
-Note: it is being discussed whether we should or not use singleton and not dependency injection, as singleton makes
 testing *much* harder.
+Singletons SHOULD NOT be used as it makes testing *much* harder while dependency injection SHOULD be used instead.
 
-However, the following code should be used when implementing the singleton pattern::
+However, for legacy cases, this is how it MUST be implemented::
 
     /**
      * @param ezpExampleSingleton Instance
