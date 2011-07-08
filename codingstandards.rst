@@ -358,7 +358,7 @@ This is a general example of what eZ code MUST be formatted like::
      * File containing the ezpFormattingExample class.
      *
      * @copyright Copyright (C) 1999-2011 eZ Systems AS. All rights reserved.
-     * @license GNU General Public License v2.0
+     * @license http://www.gnu.org/licenses/gpl-2.0.txt GNU General Public License v2
      * @version //autogentag//
      * @package Examples
      * @subpackage Formatting
@@ -1002,15 +1002,6 @@ The contents of the tag MUST give further indications of when an item was deprec
 The following format is to be used so that deprecations can easily be searched::
 
     @deprecated Deprecated since eZ Publish 4.5
-
-@license
-''''''''
-
-Must be added to every page level documentation block with the following contents::
-
-    @license GNU General Public License v2.0
-
-RFC: what about //EZP_LICENSE// ? Can do ? ;)
 
 @version
 ''''''''
