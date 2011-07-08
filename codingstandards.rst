@@ -416,7 +416,7 @@ This is a general example of what eZ code MUST be formatted like::
          */
         public function isValidFormatting()
         {
-            return ( $conditionOne && $conditionTwo );
+            return $conditionOne && $conditionTwo;
         }
 
         /**
@@ -466,10 +466,10 @@ Start and end brackets MUST BE placed on the same column::
 
     class foo
     {
-        function foo( )
+        function foo()
         {
             ..
-        } // function foo( )
+        } // function foo()
     }
 
 An extra comment reminding what opening item is matched MAY be added after a closing
@@ -1030,11 +1030,11 @@ Similar errors can be grouped in one abstract exception class::
     |
     + ezpFileException
     | |
-    | + ezpFileNotWritableException ( $filename, $fileType )
+    | + ezpFileNotWritableException( $filename, $fileType )
     | |
-    | + ezpFileNotReadableException ( $filename, $fileType )
+    | + ezpFileNotReadableException( $filename, $fileType )
     | |
-    | + ezpFileCanNotCopyExecption ( $sourceName, $destinationName, $fileType )
+    | + ezpFileCanNotCopyExecption( $sourceName, $destinationName, $fileType )
     |
     + ezpDbException
       |
@@ -1116,6 +1116,8 @@ Combining the data of two arrays is done with array_merge()::
         )
     );
 
+output::
+
     array(8) {
         [0]=> string(1) "a"
         [1]=> string(1) "b"
@@ -1149,12 +1151,12 @@ Using in_array() / array_search() where a hash table is more appropriate
 
 This has too high a complexity (0(n))::
 
-    $array = array ( "one", "two", "three" );
+    $array = array( "one", "two", "three" );
     $isTwoInArray = in_array( "two", $array );
 
 This is preferred::
 
-    $set = array ( "one" => true, "two" => true, "three" => true );
+    $set = array( "one" => true, "two" => true, "three" => true );
     $isTwoInSet = isset( $set["two"] ); // O(1)
 
 
@@ -1164,7 +1166,7 @@ Using array_key_exists() to check if a key has value
 This has O(n) complexity::
 
     $set = array( 1 => true, 2 => true, 2 => true, 2 => true, 3 => true, 3 => true );
-    if( array_key_exists( 2, $set ) )// O(n)
+    if ( array_key_exists( 2, $set ) )// O(n)
     {
         return $set[2];
     }
@@ -1183,7 +1185,9 @@ complexity::
     $set = array( 1 => null, 2 => null );
     var_dump( isset( $set[1] );
 
-    => bool( false )
+output::
+
+    bool( false )
 
 If the array can contain the value ``null``, use ``array_key_exists()`` instead, as isset() will return ``false``
 if the value is ``null``. Avoid setting array values to ``null`` if there is no explicit reason to do so.
@@ -1227,6 +1231,8 @@ array operator::
         array( "a" => 2, "d" => 5 )
     );
 
+output::
+
     array(4) {
         ["a"]=> int(1)
         ["b"]=> int(2)
@@ -1246,6 +1252,9 @@ values to an associative array of parameters::
     );
 
     var_dump( $params );
+
+output::
+
     array(4) {
         ["host"]=> string(6) "myhost"
         ["pass"]=> string(6) "mypass"
@@ -1317,7 +1326,7 @@ Note: Starting with PHP 5.3, `SplStack <http://php.net/SplStack>` is preferred
         echo $elem."\n";
     }
 
-Prints::
+output::
 
     3
     2
@@ -1383,18 +1392,18 @@ As of PHP 5.1, ``SplObjectStorage`` provides a mechanism that let you use it as 
     $o2 = new StdClass;
     $o3 = new StdClass;
 
-    $s->attach($o1);
-    $s->attach($o2);
+    $s->attach( $o1 );
+    $s->attach( $o2 );
 
-    var_dump($s->contains($o1)); // true
-    var_dump($s->contains($o2)); // true
-    var_dump($s->contains($o3)); // false
+    var_dump( $s->contains( $o1 ) ); // true
+    var_dump( $s->contains( $o2 ) ); // true
+    var_dump( $s->contains( $o3 ) ); // false
 
-    $s->detach($o2);
+    $s->detach( $o2 );
 
-    var_dump($s->contains($o1)); // true
-    var_dump($s->contains($o2)); // false
-    var_dump($s->contains($o3)); // false
+    var_dump( $s->contains( $o1 ) ); // true
+    var_dump( $s->contains( $o2 ) ); // false
+    var_dump( $s->contains( $o3 ) ); // false
 
 Best practices
 ==============
@@ -1563,7 +1572,7 @@ Since One true return is an archaic model, and it makes it harder to debug code,
     {
         return true
     }
-    foreach( $array as $item )
+    foreach ( $array as $item )
     {
         if ( condition( $item ) )
         {
