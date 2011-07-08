@@ -988,8 +988,6 @@ the value MUST always be as follows::
 
     * @copyright Copyright (C) 1999-2011 eZ Systems AS. All rights reserved.
 
-RFC: what about //EZP_COPYRIGHT// ? Can do ? ;)
-
 @deprecated
 '''''''''''
 
