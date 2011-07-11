@@ -1744,7 +1744,9 @@ multiple "main" classes into one package. Examples::
 Class names have the form::
 
     "ezp"([A-Z][a-z]+)+ // no namespace
-    ([A-Z][a-z]+)+ // no namespace
+
+    namespace /ezp/xxx;
+    ([A-Z][a-z]+)+ // with namespace
 
 Other examples::
 
