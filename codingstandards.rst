@@ -1864,7 +1864,6 @@ Common patterns
 Singletons
 ----------
 
-testing *much* harder.
 Singletons SHOULD NOT be used as it makes testing *much* harder while dependency injection SHOULD be used instead.
 
 However, for legacy cases, this is how it MUST be implemented::
