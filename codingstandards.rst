@@ -1771,9 +1771,6 @@ In the case of namespaced exceptions, "Exception" must be part of the fully qual
 
 In all cases exception classes MUST implement the ``\ezp\Base\Exception`` interface and MUST inherit, directly or indirectly from the php built-in ``\Exception``.
 
-Abstract classes
-""""""""""""""""
-
 Interfaces
 """"""""""
 
@@ -1791,6 +1788,17 @@ Instead, the fully qualified name to an interface SHOULD be used as namespace fo
     ezp\Utils\Logger\Backend\Database        // Database interface extending the Backend interface
     ezp\Utils\Logger\Backend\Database\MySQL  // MySQL class implementing the Database interface
     ezp\Utils\Logger\Backend\Database\SQLite // SQLite class implementing the Database interface
+
+Abstract classes
+""""""""""""""""
+
+Abstract classes doesn't have any specific rules and MUST respect normal classes naming scheme.
+
+As for namespaced interfaces, classes implementing abstract class should use the fully qualified name of the abstract class as the namespace, eg::
+
+    ezp\Backend         // Backend abstract class
+    ezp\Backend\MySQL   // MySQL class extending the Backend abstract class
+    ezp\Backend\SQLite  // SQLite class extending the Backend abstract class
 
 Method names
 ''''''''''''
