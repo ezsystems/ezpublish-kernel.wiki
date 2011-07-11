@@ -720,6 +720,20 @@ Example::
             ...
     }
 
+Try/catch
+'''''''''
+
+Example::
+
+    try
+    {
+        // ...
+    }
+    catch ( Exception $e )
+    {
+        // ...
+    }
+
 Documentation
 =============
 
