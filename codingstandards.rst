@@ -1777,19 +1777,20 @@ Abstract classes
 Interfaces
 """"""""""
 
-RFC: the debate is still going on about how interfaces should be named:
+Interfaces follow a similar rule than for exceptions.
+They MUST follow the class name rules. In addition "Interface" must be appended to the interface name  when not using namespaces.
+In this case, the name MUST have the form::
 
-- the ezComponents CS state that interfaces (and abstract classes + structs shouldn't be postfixed). It makes it harder
-  to identify them.
-- in our current code, we either use no prefix, or ``ezpNameInterface``
-- some say that interfaces should be named starting with a capital I, but this breaks our CS/Namespace
+    "ezp"([A-Z][a-z]+)+Interface // no namespace
 
-  - one argument is that it makes it easier to locate interfaces in an IDE with code search tools
+In the case of namespaced interfaces, "Interface" MUST NOT be part of the name, nor the namespace.
+Instead, the fully qualified name to an interface SHOULD be used as namespace for classes implementing it: eg::
 
-- an alternative would be ``ezpIName``, that doesn't break our CS/Namespace, and still helps locating interfaces in our classes
-- the last alternative is to decide that all interfaces should end up with ``Interface``
-
-The same applies to abstract classes, and maybe structs.
+    ezp\Utils\Logger\Backend                       // Backend interface
+    ezp\Utils\Logger\Backend\PlainText             // PlainText class implementing the Backend interface
+    ezp\Utils\Logger\Backend\Database              // Database interface extending the Backend interface
+    ezp\Utils\Logger\Backend\Database\MySQL        // MySQL class implementing the Database interface
+    ezp\Utils\Logger\Backend\Database\SQLite       // SQLite class implementing the Database interface
 
 Method names
 ''''''''''''
