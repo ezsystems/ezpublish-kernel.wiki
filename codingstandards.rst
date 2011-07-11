@@ -34,14 +34,6 @@ development of Etna.
 Their usage require PHP version >= 5.3 which is the minimal requirement for Etna and for the usage of the new API in
 Annapurna.
 
-Naming
-------
-
-Every namespaces used by eZ Publish start with the ezp\ prefix and MUST use UpperCamelCase, example::
-
-    namespace ezp\Content;
-    namespace ezp\Network\FileSharing;
-
 Usage
 -----
 
@@ -1717,6 +1709,18 @@ much sense in a given context other names SHOULD be found. These recommendations
 
 Specific elements
 -----------------
+
+Namespaces
+''''''''''
+
+Every namespaces used by eZ Publish start with the ezp\ prefix and MUST use UpperCamelCase_, example::
+
+    namespace ezp\Content;
+    namespace ezp\Network\FileSharing;
+
+Namespaces have the form::
+
+    ([A-Z][a-z]+)+
 
 Class names
 '''''''''''
