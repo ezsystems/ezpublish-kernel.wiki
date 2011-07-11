@@ -1784,13 +1784,13 @@ In this case, the name MUST have the form::
     "ezp"([A-Z][a-z]+)+Interface // no namespace
 
 In the case of namespaced interfaces, "Interface" MUST NOT be part of the name, nor the namespace.
-Instead, the fully qualified name to an interface SHOULD be used as namespace for classes implementing it: eg::
+Instead, the fully qualified name to an interface SHOULD be used as namespace for classes implementing it, eg::
 
-    ezp\Utils\Logger\Backend                       // Backend interface
-    ezp\Utils\Logger\Backend\PlainText             // PlainText class implementing the Backend interface
-    ezp\Utils\Logger\Backend\Database              // Database interface extending the Backend interface
-    ezp\Utils\Logger\Backend\Database\MySQL        // MySQL class implementing the Database interface
-    ezp\Utils\Logger\Backend\Database\SQLite       // SQLite class implementing the Database interface
+    ezp\Utils\Logger\Backend                 // Backend interface
+    ezp\Utils\Logger\Backend\PlainText       // PlainText class implementing the Backend interface
+    ezp\Utils\Logger\Backend\Database        // Database interface extending the Backend interface
+    ezp\Utils\Logger\Backend\Database\MySQL  // MySQL class implementing the Database interface
+    ezp\Utils\Logger\Backend\Database\SQLite // SQLite class implementing the Database interface
 
 Method names
 ''''''''''''
