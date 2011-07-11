@@ -319,7 +319,7 @@ VAT handlers (used by the ezprice datatype and the webshop).
 Encoding
 --------
 
-All text files MUST be encoded as UTF-8 (without byte-order-mark).
+All text files MUST be encoded as UTF-8 (without byte-order-mark) and MUST end with a newline at end of file.
 
 Note about BOM: Byte Order Mark is a specific unicode character used to signify the end of the file without specific metadata or explicit marker (like XML). As UTF-8 is by design ASCII back compatible and the BOM isn't, it isn't recommended with this character set. More details on http://en.wikipedia.org/wiki/Byte_order_mark.
 
