@@ -1755,10 +1755,21 @@ Other examples::
 .. _UpperCamelCase: http://en.wikipedia.org/wiki/CamelCase
 
 
-Exception classes
-"""""""""""""""""
+Exception
+"""""""""
 
-For exception classes we append "Exception" to the class name.
+For exception, class names rules MUST be followed whether they are ``classes`` or ``interfaces``.
+In addition "Exception" MUST be appended to the class name when not using namespaces.
+In this case, the name MUST have the form::
+
+    "ezp"([A-Z][a-z]+)+Exception // no namespace
+
+In the case of namespaced exceptions, "Exception" must be part of the fully qualified name:
+
+- by being named "Exception" like in, eg:  ``\ezp\Utils\Logger\Exception``;
+- by being part of a namespace ending by ``\Exception`` like in, eg: ``\ezp\Utils\Logger\Exception\CannotWriteMessage`` or ``\ezp\Utils\Logger\Backend\Exception\Unreachable``.
+
+In all cases exception classes MUST implement the ``\ezp\Base\Exception`` interface and MUST inherit, directly or indirectly from the php built-in ``\Exception``.
 
 Abstract classes
 """"""""""""""""
