@@ -1755,8 +1755,8 @@ Other examples::
 .. _UpperCamelCase: http://en.wikipedia.org/wiki/CamelCase
 
 
-Exception
-"""""""""
+Exceptions
+""""""""""
 
 For exception, class names rules MUST be followed whether they are ``classes`` or ``interfaces``.
 In addition "Exception" MUST be appended to the class name when not using namespaces.
