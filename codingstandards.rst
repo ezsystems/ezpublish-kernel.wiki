@@ -1022,34 +1022,6 @@ Implementation guidelines
 While this chapter is by no means a strict perimeter of what can and can't be used, a consistent implementation requires
 that the same problems are solved with the same solutions.
 
-Exceptions
-----------
-
-One class per error type. Every exception descends from the ezpException
-(RFC: write it !) class. The ezpBaseException class MUST NOT be used in eZ Publish.
-
-Similar errors can be grouped in one abstract exception class::
-
-    ezpException
-    |
-    + ezpFileException
-    | |
-    | + ezpFileNotWritableException( $filename, $fileType )
-    | |
-    | + ezpFileNotReadableException( $filename, $fileType )
-    | |
-    | + ezpFileCanNotCopyExecption( $sourceName, $destinationName, $fileType )
-    |
-    + ezpDbException
-      |
-      + ezpDbNoConnectionException
-
-Exceptions are thrown with only their parameters. The exception class is responsible
-for preparing and formatting the message.
-
-RFC: ezpException, or ezpBaseException ?
-RFC: what about splException ? Use ?
-
 Functions
 ---------
 
@@ -1770,6 +1742,24 @@ In the case of namespaced exceptions, "Exception" must be part of the fully qual
 - by being part of a namespace ending by ``\Exception`` like in, eg: ``\ezp\Utils\Logger\Exception\CannotWriteMessage`` or ``\ezp\Utils\Logger\Backend\Exception\Unreachable``.
 
 In all cases exception classes MUST implement the ``\ezp\Base\Exception`` interface and MUST inherit, directly or indirectly from the php built-in ``\Exception``.
+
+Similar errors can be grouped thanks to the namespace::
+
+    ezp\Base\Exception
+     |
+     +- ezp\Base\File\Exception
+     |   |
+     |   +- ezp\Base\File\Exception\NotWritable( $filename, $fileType )
+     |   |
+     |   +- ezp\Base\File\Exception\NotReadable( $filename, $fileType )
+     |   |
+     |   +- ezp\Base\File\Exception\CanNotCopy( $sourceName, $destinationName, $fileType )
+     |
+     +- ezp\Database\Exception
+         |
+         +- ezp\Database\Exception\NoConnection
+
+Exceptions are thrown with only their parameters. The exception class is responsible for preparing and formatting the message.
 
 Interfaces
 """"""""""
