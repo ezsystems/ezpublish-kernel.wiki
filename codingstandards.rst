@@ -398,7 +398,7 @@ This is a general example of what eZ code MUST be formatted like::
             }
             else
             {
-                throw new ezpFormattingExceptionb( $parameterOne );
+                throw new ezpFormattingException( $parameterOne );
             }
         }
 
