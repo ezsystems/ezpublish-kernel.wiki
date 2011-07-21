@@ -1,1 +1,3 @@
-Welcome to the ezp-next wiki!
+Documents:
+
+* [[codingstandards]]
