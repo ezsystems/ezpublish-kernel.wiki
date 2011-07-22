@@ -462,11 +462,32 @@ bracket when the opening matching one may not be easily viewed on one screen.
 Parenthesis
 -----------
 
-A space MUST BE added after a start parenthesis and one space before an end parenthesis.
+A space MUST BE added after a start parenthesis and one space before an end parenthesis for function
+and method definitions and calls having arguments.
+Spaces MUST NOT be added when no arguments are provided.
 
-Example::
+
+Examples::
+
+    public function foo( $bar, $baz )
+    {
+        // ...
+    }
+
+    public function bar()
+    {
+        // ...
+    }
 
     $foo = FooProvider::factory( $config["bar"], $config["baz"], true );
+    $foo = BarProvider::factory();
+
+Spaces MUST NOT be added inside the parenthesis of cast statements.
+
+Examples::
+
+    $foo = (int)$bar;
+    $bar = (string)FooProvider::baz();
 
 Commas
 ------
@@ -717,6 +738,16 @@ Example::
     {
         // ...
     }
+
+Casting
+-------
+
+Spaces MUST NOT be added inside the parenthesis of cast statements nor after.
+
+Examples::
+
+    $foo = (int)$bar;
+    $bar = (string)FooProvider::baz();
 
 Documentation
 =============
