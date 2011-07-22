@@ -203,7 +203,7 @@ The following structure SHOULD be used::
 
 All new library files MUST be unit tested.
 
-The following ``@package`` and ``@subpackage`` headers MUST be used::
+The following ``@package`` and ``@subpackage`` headers SHOULD be used (unless namespaces are used in which case they are forbidden)::
 
     * @package lib
     * @subpackage libraryName
@@ -221,7 +221,7 @@ The following structure SHOULD be used::
 
     kernel/[private/]classes/<classNameInLowerCase>.php
 
-The following ``@package`` header MUST be used::
+The following ``@package`` header SHOULD be used (unless namespaces are used in which case they are forbidden)::
 
     * @package kernel
 
@@ -238,7 +238,7 @@ The following structure MUST be used::
 Other classes & files used by the datatype SHOULD be placed in the same folder. This for example applies to persistent
 object classes used by the datatype. Common libraries that could be re-used SHOULD be placed in ``lib/``.
 
-The following ``@package`` and ``@subpackage`` headers MUST be used::
+The following ``@package`` and ``@subpackage`` headers SHOULD be used (unless namespaces are used in which case they are forbidden)::
 
     @package kernel
     @subpackage datatypes
@@ -263,7 +263,7 @@ This is the structure for eZ Publish modules. The following structure has to be 
     kernel/<moduleName>/ez<moduleName>operationcollection.php // module operations, if applicable
     kernel/<moduleName>/ez<moduleName>functioncollection.php // fetch functions implementations
 
-The following ``@package`` and ``@subpackage`` headers MUST be used::
+The following ``@package`` and ``@subpackage`` headers SHOULD be used (unless namespaces are used in which case they are forbidden)::
 
     @package kernel
     @subpackage <moduleName>
@@ -273,7 +273,7 @@ kernel/classes/clusterfilehandlers & kernel/private/classes/clusterfilehandlers
 
 This is where cluster file handlers are located.
 
-@package and @subpackage::
+@package and @subpackage (unless namespaces are used in which case they are forbidden)::
 
     @package kernel
     @subpackage clustering
@@ -283,7 +283,7 @@ kernel/classes/notification/event
 
 Notification events handlers.
 
-@package and @subpackage::
+@package and @subpackage (unless namespaces are used in which case they are forbidden)::
 
     @package kernel
     @subpackage notification
@@ -293,7 +293,7 @@ kernel/classes/collaborationhandlers
 
 Collaboration handlers.
 
-@package and @subpackage::
+@package and @subpackage (unless namespaces are used in which case they are forbidden)::
 
     @package kernel
     @subpackage collaboration
@@ -303,7 +303,7 @@ kernel/classes/vathandlers
 
 VAT handlers (used by the ezprice datatype and the webshop).
 
-@package and @subpackage::
+@package and @subpackage (unless namespaces are used in which case they are forbidden)::
 
     @package kernel
     @subpackage vat
@@ -326,8 +326,6 @@ All files MUST start with the following header::
      * @copyright Copyright (C) 1999-2011 eZ Systems AS. All rights reserved.
      * @license http://www.gnu.org/licenses/gpl-2.0.txt GNU General Public License v2
      * @version //autogentag//
-     * @package <Package>
-     * @subpackage <SubPackage>
      */
 
 ``//autogentag//`` will be automatically replaced by the build
@@ -337,8 +335,6 @@ Note that @license and @copyright are updated/sanitized during build:
 
 - @license (.*) is replaced with "@license <correct license string>"
 - @copyright Copyright (C) 1999-2011 is changed so that the second year is always up-to-date.
-
-See the Documentation chapter for details about ``@package`` and ``@subpackage``.
 
 Code structure
 ==============
@@ -352,8 +348,6 @@ This is a general example of what eZ code MUST be formatted like::
      * @copyright Copyright (C) 1999-2011 eZ Systems AS. All rights reserved.
      * @license http://www.gnu.org/licenses/gpl-2.0.txt GNU General Public License v2
      * @version //autogentag//
-     * @package Examples
-     * @subpackage Formatting
      */
 
     /**
@@ -372,8 +366,6 @@ This is a general example of what eZ code MUST be formatted like::
      *                A dynamic read only property with a longer
      *                documentation message
      * @property-write string $foo A dynamic write property
-     * @package Examples
-     * @subpackage Formatting
      */
     class ezpFormattingExample
     {
@@ -737,9 +729,10 @@ It is to be written using the PHPDoc_ format.
 Headers
 -------
 
-As explained in the Files chapter, every php file MUST start with a standard header that has a @package tag, and
-possibly a @subpackage tag. These tags are used to group items belonging together in the automatically generated
-APIDocumentation_.
+As explained in the Files chapter, every php file outside namespaces MUST start with a standard header that has a @package tag, and
+possibly a @subpackage tag. These tags are used to group items belonging together in the automatically generated APIDocumentation_.
+
+@package and @subpackage tags MUST NOT be used in files belonging to a namespace.
 
 They only allow letters, digits, _ and -.
 
@@ -816,7 +809,7 @@ The following fields are required:
 - A brief one line description of the class.
 - An extensive description of the class. Use examples, embedded with <code></code>,
   unless it is obvious how to use the class (obvious to others, not you).
-- ``@package``
+- ``@package`` (unless namespaces are used in which case it is forbidden)
 
 The following fields are optional:
 
@@ -824,7 +817,7 @@ The following fields are optional:
 - ``@see``, if this class has related classes
 - ``@property``/``@property-read``/``@property-write`` are used to document properties
   of normal and Option Class.
-- ``@subpackage``
+- ``@subpackage`` (unless namespaces are used in which case it is forbidden)
 
 Example::
 
@@ -843,7 +836,6 @@ Example::
      *
      * @see all_related_classes
      *
-     * @package PackageName
      * @version //autogen//
      */
 
@@ -1705,7 +1697,7 @@ not verbs but nouns.
 
 RFC: what about eZ extensions prefix ? ezx ? What about autoloading then ?
 
-All classes in one package SHOULD start with the same prefix/namespace, unless a class bundles
+Without namespaces, all classes in one package SHOULD start with the same prefix/namespace, unless a class bundles
 multiple "main" classes into one package. Examples::
 
     ezpContent
