@@ -56,25 +56,29 @@ Multiple namespaces in a single file and the *bracketed syntax* MUST NOT be used
         // ...
     }
 
-Class name defined in a namespace MUST NOT begin with the last part of it::
+Class name defined in a namespace SHOULD NOT contain parts of it::
 
     // bad
-    namespace ezp\Content;
+    namespace ezp\Content\Location;
 
-    class ContentLocation
+    class ContentLocationService
     {
         // ...
     }
 
     // good
-    namespace ezp\Content;
+    namespace ezp\Content\Location;
 
-    class Location
+    class Service
     {
         // ...
     }
 
-Prefer importing classes over namespaces unless many classes from a namespace are used::
+All external classes SHOULD be imported with the ``use`` keyword.
+The leading ``\`` MUST NOT be used when accessing non-root namespaces.
+Use only one ``use`` statement, one import per line and following imports indented by 4 spaces.
+Namespace SHOULD NOT be imported, import the external classes directly (this is important for the next rule).
+Namespace MUST NOT be used inside function/method declaration until it is `supported <http://github.com/facebook/hiphop-php/issues/278>`_ by `HipHop for PHP <http://github.com/facebook/hiphop-php/>`::
 
     // bad
     use ezp\Persistence;
@@ -86,26 +90,23 @@ Prefer importing classes over namespaces unless many classes from a namespace ar
 
     new Content;
 
-    // bad
-    use ezp\Persistence\Content,
-        ezp\Persistence\Content\Field,
-        ezp\Persistence\Content\Version,
-        ezp\Persistence\Content\Location;
-
-    new Content;
-    new Field;
-    new Version;
-    new Location;
-
-    // good
+    // bad (and prohibited!)
     use ezp\Persistence\Content;
 
-    new Content;
-    new Content\Field;
-    new Content\Version;
-    new Content\Location;
+    public function foo( Content\Location $location )
+    {
+        // ...
+    }
 
-Aliasing MAY be used for clarity::
+    // good
+    use ezp\Persistence\Content\Location;
+
+    public function foo( Location $location )
+    {
+        // ...
+    }
+
+Aliasing SHOULD be used for clarity and collisions::
 
     use ezp\Persistence\Content,
         ezp\Persistence\Content\Field as ContentField,
