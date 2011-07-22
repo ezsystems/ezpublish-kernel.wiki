@@ -1036,7 +1036,7 @@ The syntax of functions are showed in the snipped below::
 No functions SHOULD offer more than seven arguments.
 
 When many arguments need to be passed to a function, you SHOULD split them over multiple lines. In this case, the first
-argument SHOULD appear on the next line with one additional level of indentation. Ending parentheses are aligned with
+argument MUST appear on the next line with one additional level of indentation. Ending parentheses are aligned with
 the start of the related keyword::
 
     $aResult = aClass::instance()
