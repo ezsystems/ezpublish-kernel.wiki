@@ -519,8 +519,8 @@ RFC: There were some opposition (same motivation as for function arguments) to i
 Example (using temporary variables (cfr. below) here for the sake of the example)::
 
     $hostname = "localhost";
-    $port     = 3306;
-    $user     = "root";
+    $port = 3306;
+    $user = "root";
     $password = "pass";
 
     $mysqli = new MySQLi( $hostname, $user, $password, 'db_name', $port );
