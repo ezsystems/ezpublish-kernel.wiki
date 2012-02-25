@@ -21,7 +21,7 @@ Note that they are based on the current eZ Publish version (4.4/4.5 as of writin
 as well as on the decisions taken for the next generations of the software.
 In the later case, it will be indicated when it applies.
 They don't reflect **everything** we will use in the close or remote future as our
-methodologies continue to evolve.
+methodologies continue to evolve and continues to be aligned with the PHP community.
 
 .. contents:: Table of Contents
 
