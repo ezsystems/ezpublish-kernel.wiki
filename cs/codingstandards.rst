@@ -72,6 +72,11 @@ Class name defined in a namespace SHOULD NOT contain parts of it::
     class Service
     {
         // ...
+        // @note This rule is currently ignored and might be removed as it causes
+        // issues in most IDE's where you end up with several tabs with same name.
+        // Also the original point of this rule was to take advantage of relative
+        // namespaces like Content\Location, but rule bellow to align code for HipHop
+        // contradicts it by forcing use of explicit use statements for all used classes.
     }
 
 All external classes SHOULD be imported with the ``use`` keyword.
