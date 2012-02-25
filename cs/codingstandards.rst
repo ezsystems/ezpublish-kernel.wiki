@@ -40,7 +40,7 @@ Usage
 Multiple namespaces in a single file and the *bracketed syntax* MUST NOT be used::
 
     // bad (bracketed syntax)
-    namespace ezp\Content
+    namespace eZ\Publish\Content
     {
         class Foo
         {
@@ -49,7 +49,7 @@ Multiple namespaces in a single file and the *bracketed syntax* MUST NOT be used
     }
 
     // good (semi colon syntax)
-    namespace ezp\Content;
+    namespace eZ\Publish\Content;
 
     class Foo
     {
@@ -59,7 +59,7 @@ Multiple namespaces in a single file and the *bracketed syntax* MUST NOT be used
 Class name defined in a namespace SHOULD NOT contain parts of it::
 
     // bad
-    namespace ezp\Content\Location;
+    namespace eZ\Publish\Content\Location;
 
     class ContentLocationService
     {
@@ -67,7 +67,7 @@ Class name defined in a namespace SHOULD NOT contain parts of it::
     }
 
     // good
-    namespace ezp\Content\Location;
+    namespace eZ\Publish\Content\Location;
 
     class Service
     {
@@ -81,17 +81,17 @@ Namespace SHOULD NOT be imported, import the external classes directly (this is 
 Namespace MUST NOT be used inside function/method declaration until it is `supported <http://github.com/facebook/hiphop-php/issues/278>`_ by `HipHop for PHP <http://github.com/facebook/hiphop-php/>`::
 
     // bad
-    use ezp\Persistence;
+    use eZ\Publish\Persistence;
 
     new Persistence\Content;
 
     // good
-    use ezp\Persistence\Content;
+    use eZ\Publish\Persistence\Content;
 
     new Content;
 
     // bad (and prohibited!)
-    use ezp\Persistence\Content;
+    use eZ\Publish\Persistence\Content;
 
     public function foo( Content\Location $location )
     {
@@ -99,7 +99,7 @@ Namespace MUST NOT be used inside function/method declaration until it is `suppo
     }
 
     // good
-    use ezp\Persistence\Content\Location;
+    use eZ\Publish\Persistence\Content\Location;
 
     public function foo( Location $location )
     {
@@ -108,10 +108,10 @@ Namespace MUST NOT be used inside function/method declaration until it is `suppo
 
 Aliasing SHOULD be used for clarity and collisions::
 
-    use ezp\Persistence\Content,
-        ezp\Persistence\Content\Field as ContentField,
-        ezp\Persistence\Content\Version as ContentVersion,
-        ezp\Persistence\Content\Location as ContentLocation;
+    use eZ\Publish\Persistence\Content,
+        eZ\Publish\Persistence\Content\Field as ContentField,
+        eZ\Publish\Persistence\Content\Version as ContentVersion,
+        eZ\Publish\Persistence\Content\Location as ContentLocation;
 
     new Content;
     new ContentField;
@@ -146,41 +146,41 @@ For next generations versions of eZ Publish, file structure is inspired by the P
 A few things differ nevertheless:
 
 * Using the "_" in class name being prohibited, it is not converted to a directory separator.
-* The root namespace is "ezp" which does not start with a capital letter.
+* The root namespace is "eZ" which does not start with a capital letter but follows the naming of eZ Systems.
 
 Since PSR-0_ is used, the following examples illustrate the mapping between a class and its location on the file system:
 
-Content of ezp/Utils/Logger.php::
+Content of eZ/Publish/Utils/Logger.php::
 
-    namespace ezp\Utils;
+    namespace eZ\Publish\Utils;
 
     class Logger
     {
         // ...
     }
 
-Content of ezp/Utils/Logger/Backend.php::
+Content of eZ/Publish/Utils/Logger/Backend.php::
 
-    namespace ezp\Utils\Logger;
+    namespace eZ\Publish\Utils\Logger;
 
     interface Backend
     {
         // ...
     }
 
-Content of ezp/Utils/Logger/Backend/Database.php::
+Content of eZ/Publish/Utils/Logger/Backend/Database.php::
 
-    namespace ezp\Utils\Logger\Backend;
-    use ezp\Utils\Logger\Backend;
+    namespace eZ\Publish\Utils\Logger\Backend;
+    use eZ\Publish\Utils\Logger\Backend;
 
     class Database extends Backend
     {
         // ...
     }
 
-Content of ezp/Utils/Logger/Backend/Exception.php::
+Content of eZ/Publish/Utils/Logger/Backend/Exception.php::
 
-    namespace ezp\Utils\Logger\Backend;
+    namespace eZ\Publish\Utils\Logger\Backend;
 
     class Exception extends \Exception
     {
@@ -1709,10 +1709,10 @@ Specific elements
 Namespaces
 ''''''''''
 
-Every namespaces used by eZ Publish start with the ezp\ prefix and MUST use UpperCamelCase_, example::
+Every namespaces used by eZ Publish start with the eZ\Publish\ prefix and MUST use UpperCamelCase_, example::
 
-    namespace ezp\Content;
-    namespace ezp\Network\FileSharing;
+    namespace eZ\Publish\Content;
+    namespace eZ\Publish\Network\FileSharing;
 
 Namespaces have the form::
 
@@ -1723,7 +1723,7 @@ Class names
 
 Classes are named using UpperCamelCase_. In the case the class does not belong to a
 namespace it MUST be prefixed with ezp which stands for eZ Publish, otherwise it
-MUST belong the the ezp\ namespace.
+MUST belong the the eZ\Publish\ namespace.
 Do not use more than five words for your names and make sure they are
 not verbs but nouns.
 
@@ -1741,7 +1741,7 @@ Class names have the form::
 
     "ezp"([A-Z][a-z]+)+ // no namespace
 
-    namespace /ezp/xxx;
+    namespace /eZ/Publish/xxx;
     ([A-Z][a-z]+)+ // with namespace
 
 Other examples::
@@ -1762,26 +1762,26 @@ In this case, the name MUST have the form::
 
 In the case of namespaced exceptions, "Exception" must be part of the fully qualified name:
 
-- by being named "Exception" like in, eg:  ``\ezp\Utils\Logger\Exception``;
-- by being part of a namespace ending by ``\Exception`` like in, eg: ``\ezp\Utils\Logger\Exception\CannotWriteMessage`` or ``\ezp\Utils\Logger\Backend\Exception\Unreachable``.
+- by being named "Exception" like in, eg:  ``\eZ\Publish\Utils\Logger\Exception``;
+- by being part of a namespace ending by ``\Exception`` like in, eg: ``\eZ\Publish\Utils\Logger\Exception\CannotWriteMessage`` or ``\eZ\Publish\Utils\Logger\Backend\Exception\Unreachable``.
 
-In all cases exception classes MUST implement the ``\ezp\Base\Exception`` interface and MUST inherit, directly or indirectly from the php built-in ``\Exception``.
+In all cases exception classes MUST implement the ``\eZ\Publish\Base\Exception`` interface and MUST inherit, directly or indirectly from the php built-in ``\Exception``.
 
 Similar errors can be grouped thanks to the namespace::
 
-    ezp\Base\Exception
+    eZ\Publish\Base\Exception
      |
-     +- ezp\Base\File\Exception
+     +- eZ\Publish\Base\File\Exception
      |   |
-     |   +- ezp\Base\File\Exception\NotWritable( $filename, $fileType )
+     |   +- eZ\Publish\Base\File\Exception\NotWritable( $filename, $fileType )
      |   |
-     |   +- ezp\Base\File\Exception\NotReadable( $filename, $fileType )
+     |   +- eZ\Publish\Base\File\Exception\NotReadable( $filename, $fileType )
      |   |
-     |   +- ezp\Base\File\Exception\CanNotCopy( $sourceName, $destinationName, $fileType )
+     |   +- eZ\Publish\Base\File\Exception\CanNotCopy( $sourceName, $destinationName, $fileType )
      |
-     +- ezp\Database\Exception
+     +- eZ\Publish\Database\Exception
          |
-         +- ezp\Database\Exception\NoConnection
+         +- eZ\Publish\Database\Exception\NoConnection
 
 Exceptions are thrown with only their parameters. The exception class is responsible for preparing and formatting the message.
 
@@ -1797,11 +1797,11 @@ In this case, the name MUST have the form::
 In the case of namespaced interfaces, "Interface" MUST NOT be part of the name, nor the namespace.
 Instead, the fully qualified name to an interface SHOULD be used as namespace for classes implementing it, eg::
 
-    ezp\Utils\Logger\Backend                 // Backend interface
-    ezp\Utils\Logger\Backend\PlainText       // PlainText class implementing the Backend interface
-    ezp\Utils\Logger\Backend\Database        // Database interface extending the Backend interface
-    ezp\Utils\Logger\Backend\Database\MySQL  // MySQL class implementing the Database interface
-    ezp\Utils\Logger\Backend\Database\SQLite // SQLite class implementing the Database interface
+    eZ\Publish\Utils\Logger\Backend                 // Backend interface
+    eZ\Publish\Utils\Logger\Backend\PlainText       // PlainText class implementing the Backend interface
+    eZ\Publish\Utils\Logger\Backend\Database        // Database interface extending the Backend interface
+    eZ\Publish\Utils\Logger\Backend\Database\MySQL  // MySQL class implementing the Database interface
+    eZ\Publish\Utils\Logger\Backend\Database\SQLite // SQLite class implementing the Database interface
 
 Abstract classes
 """"""""""""""""
@@ -1810,9 +1810,9 @@ Abstract classes doesn't have any specific rules and MUST respect normal classes
 
 As for namespaced interfaces, classes implementing abstract class should use the fully qualified name of the abstract class as the namespace, eg::
 
-    ezp\Backend         // Backend abstract class
-    ezp\Backend\MySQL   // MySQL class extending the Backend abstract class
-    ezp\Backend\SQLite  // SQLite class extending the Backend abstract class
+    eZ\Publish\Backend         // Backend abstract class
+    eZ\Publish\Backend\MySQL   // MySQL class extending the Backend abstract class
+    eZ\Publish\Backend\SQLite  // SQLite class extending the Backend abstract class
 
 Method names
 ''''''''''''
