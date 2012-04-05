@@ -382,6 +382,13 @@ This is a general example of what eZ code MUST be formatted like::
     class ezpFormattingExample
     {
         /**
+         * The code
+         *
+         * @var string
+         */
+        public $code;
+
+        /**
          * Constructs an ezpFormattingExample that is used in the documentation
          *
          * @param bool $parameterOne a boolean parameter
@@ -408,6 +415,7 @@ This is a general example of what eZ code MUST be formatted like::
 
         /**
          * Returns a boolean that indicates if the formatting is valid
+         *
          * @return bool
          */
         public function isValidFormatting()
@@ -417,6 +425,7 @@ This is a general example of what eZ code MUST be formatted like::
 
         /**
          * Parses the array $array
+         *
          * @param array(int=>string) $array
          * @return string An example string
          */
@@ -427,13 +436,6 @@ This is a general example of what eZ code MUST be formatted like::
                 return "This is a string";
             }
         }
-
-        /**
-         * The code
-         *
-         * @var string
-         */
-        public $code;
     }
 
 Curly brackets: {}
