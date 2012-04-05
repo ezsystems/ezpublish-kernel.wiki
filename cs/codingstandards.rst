@@ -342,6 +342,12 @@ Note that @license and @copyright are updated/sanitized during build:
 - @license (.*) is replaced with "@license <correct license string>"
 - @copyright Copyright (C) 1999-2011 is changed so that the second year is always up-to-date.
 
+PHP closing tag
+---------------
+
+Leave out the closing ``?>`` tag when the file contains only PHP code.
+It might avoid some undesirable output of whitespace characters which might cause problems like the infamous: "Headers already sent by" error.
+
 Code structure
 ==============
 
