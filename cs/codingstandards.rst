@@ -435,7 +435,6 @@ This is a general example of what eZ code MUST be formatted like::
          */
         public $code;
     }
-    ?>
 
 Curly brackets: {}
 ------------------
