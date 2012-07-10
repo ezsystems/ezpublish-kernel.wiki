@@ -1777,25 +1777,19 @@ In the case of namespaced exceptions, "Exception" must be part of the fully qual
 - by being named "Exception" like in, eg:  ``\eZ\Publish\Utils\Logger\Exception``;
 - by being part of a namespace ending by ``\Exception`` like in, eg: ``\eZ\Publish\Utils\Logger\Exception\CannotWriteMessage`` or ``\eZ\Publish\Utils\Logger\Backend\Exception\Unreachable``.
 
-In all cases exception classes MUST implement the ``\eZ\Publish\Base\Exception`` interface and MUST inherit, directly or indirectly from the php built-in ``\Exception``.
-
-Similar errors can be grouped thanks to the namespace::
-
-    eZ\Publish\Base\Exception
-     |
-     +- eZ\Publish\Base\File\Exception
-     |   |
-     |   +- eZ\Publish\Base\File\Exception\NotWritable( $filename, $fileType )
-     |   |
-     |   +- eZ\Publish\Base\File\Exception\NotReadable( $filename, $fileType )
-     |   |
-     |   +- eZ\Publish\Base\File\Exception\CanNotCopy( $sourceName, $destinationName, $fileType )
-     |
-     +- eZ\Publish\Database\Exception
-         |
-         +- eZ\Publish\Database\Exception\NoConnection
-
 Exceptions are thrown with only their parameters. The exception class is responsible for preparing and formatting the message.
+
+Exceptions from upper layers API MAY be thrown by lower layers, but MUST be documented.
+
+Exceptions from lower layers MUST be converted into current (higher) layer exceptions.
+
+``RuntimeException`` exceptions MUST be used when really unexpected situation occurs and MAY NOT be ``catch()``'ed:
+e.g.: when an SQL error occurs, not when a query doesn't return results.
+The only case a ``RuntimeException`` MAY be ``catch()``'ed is in the uppermost level to transform all uncatched exceptions into a general error message.
+
+Wrapping exceptions MUST wrap around the original exception.
+
+Leverage native PHP exceptions by re-using them. There's no point in having custom exceptions that have the same scope.
 
 Interfaces
 """"""""""
