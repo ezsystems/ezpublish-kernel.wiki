@@ -81,7 +81,7 @@ Class name defined in a namespace SHOULD NOT contain parts of it::
 
 All external classes SHOULD be imported with the ``use`` keyword.
 The leading ``\`` MUST NOT be used when accessing non-root namespaces.
-Use only one ``use`` statement, one import per line and following imports indented by 4 spaces.
+Use one ``use`` statement with a external class namespace pr line, 
 Namespace SHOULD NOT be imported, import the external classes directly (this is important for the next rule).
 Namespace MUST NOT be used inside function/method declaration until it is `supported <http://github.com/facebook/hiphop-php/issues/278>`_ by `HipHop for PHP <http://github.com/facebook/hiphop-php/>`::
 
@@ -111,12 +111,12 @@ Namespace MUST NOT be used inside function/method declaration until it is `suppo
         // ...
     }
 
-Aliasing SHOULD be used for clarity and collisions::
+Aliasing SHOULD be used for clarity and MUST be used to avoiding collisions with classes in current namespace::
 
-    use eZ\Publish\Persistence\Content,
-        eZ\Publish\Persistence\Content\Field as ContentField,
-        eZ\Publish\Persistence\Content\Version as ContentVersion,
-        eZ\Publish\Persistence\Content\Location as ContentLocation;
+    use eZ\Publish\Persistence\Content;
+    use eZ\Publish\Persistence\Content\Field as ContentField;
+    use eZ\Publish\Persistence\Content\Version as ContentVersion;
+    use eZ\Publish\Persistence\Content\Location as ContentLocation;
 
     new Content;
     new ContentField;
@@ -133,7 +133,7 @@ Files MUST be named in lower-case, and MUST NOT use any separators (dashes, spac
 Starting with namespace usage, files containing a class MUST be named with the same case used for the class.
 
 PHP files MUST use the ``.php`` extension.
-Template files MUST use the ``.tpl`` extension.
+Template files MUST use the file extensions defined by the template engine,  ``.tpl`` for eZ Publish Legacy (/4.x), ``.twig`` for Twig(Symfony), ``.php`` for php templates, and so on.
 
 Indenting
 ---------
@@ -194,8 +194,8 @@ Content of eZ/Publish/Utils/Logger/Backend/Exception.php::
 
 .. _PSR-0: http://groups.google.com/group/php-standards/web/psr-0-final-proposal
 
-Current situation
-'''''''''''''''''
+Current situation (Legacy/4.x kernel)
+'''''''''''''''''''''''''''''''''''''
 
 lib
 """
@@ -1325,8 +1325,7 @@ and remove (pop) one with::
 
     $element = array_pop( $array );
 
-Note: Starting with PHP 5.3, `SplStack <http://php.net/SplStack>` is preferred
-(but MUST NOT be used in eZ Publish until we require 5.3)::
+But using `SplStack <http://php.net/SplStack>` is preferred::
 
     $q = new SplStack();
 
@@ -1355,8 +1354,7 @@ And remove one with::
 
     $element = array_shift( $array );
 
-Starting with PHP 5.3, `SplQueue <http://php.net/SplQueue>` is preferred
-(but MUST NOT be used in eZ Publish until we require 5.3)::
+But using `SplQueue <http://php.net/SplQueue>` is preferred::
 
     $q = new SplQueue();
 
