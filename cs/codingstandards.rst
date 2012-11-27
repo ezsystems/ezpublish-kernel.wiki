@@ -81,7 +81,7 @@ Class name defined in a namespace SHOULD NOT contain parts of it::
 
 All external classes SHOULD be imported with the ``use`` keyword.
 The leading ``\`` MUST NOT be used when accessing non-root namespaces.
-Use one ``use`` statement with a external class namespace pr line, 
+Use one ``use`` statement with a external class namespace per line, 
 Namespace SHOULD NOT be imported, import the external classes directly (this is important for the next rule).
 Namespace MUST NOT be used inside function/method declaration until it is `supported <http://github.com/facebook/hiphop-php/issues/278>`_ by `HipHop for PHP <http://github.com/facebook/hiphop-php/>`::
 
