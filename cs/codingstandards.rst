@@ -1448,7 +1448,7 @@ Do not use the ``@`` operator
 
 While it can be useful to hide an error we know might happen, it can have very nasty side effects::
 
-    $db = mysql_connect( ... );
+    $db = @mysql_connect( ... );
     if ( !$db )
     {
         ...
