@@ -23,6 +23,10 @@ In the later case, it will be indicated when it applies.
 They don't reflect **everything** we will use in the close or remote future as our
 methodologies continue to evolve and continues to be aligned with the PHP community.
 
+Tools
+=====
+A PHPCodeSniffer configuration can be found on github: https://github.com/ezsystems/ezcs.
+
 .. contents:: Table of Contents
 
 Namespaces
