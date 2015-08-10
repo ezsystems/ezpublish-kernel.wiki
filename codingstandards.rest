@@ -7,10 +7,10 @@ Not relevant anymore!
 As of Summer of 2015 this repository and all other
 repositories in active development by eZ have been
 changed to use PSR-2_, with specific coding style
-rules defined in .php-cs_.
+rules defined in php-cs_ files in each repository.
 
 .. _PSR-2: http://www.php-fig.org/psr/psr-2/
-.. _.php-cs: https://github.com/ezsystems/ezpublish-kernel/blob/master/.php_cs
+.. _php-cs: https://github.com/ezsystems/ezpublish-kernel/blob/master/.php_cs
 
 ================================
 eZ coding standards & guidelines
